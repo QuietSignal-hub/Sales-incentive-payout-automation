@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How your bonus is calculated: 2026-Q3</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  body { font: 9.5pt/1.36 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #191919; margin: 0; }
+  .page { max-width: 7.5in; margin: 0 auto; padding: 0; }
+  h1 { font-size: 18pt; margin: 0 0 2px; }
+  .sub { color: #666; margin: 0 0 6px; }
+  h2 { font-size: 10.5pt; margin: 10px 0 5px; padding-bottom: 3px; border-bottom: 1.5px solid #1f3a5f; color: #1f3a5f; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th, td { text-align: left; padding: 3px 5px; border-bottom: 1px solid #e3e3e3; }
+  th { color: #555; font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .step { display: grid; grid-template-columns: 22px 1fr; gap: 8px; margin: 3px 0; }
+  .num { width: 20px; height: 20px; border-radius: 50%; background: #1f3a5f; color: #fff; font-weight: 700;
+         font-size: 9pt; display: grid; place-items: center; }
+  .box { background: #f3f6fa; border-radius: 8px; padding: 10px 12px; }
+  .total td { font-weight: 700; border-top: 1.5px solid #191919; border-bottom: none; }
+  .muted { color: #666; }
+  svg text { font-family: inherit; font-size: 8.5pt; fill: #555; }
+  .foot { margin-top: 8px; font-size: 8.5pt; color: #777; }
+  ul { margin: 4px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>How your bonus is calculated</h1>
+  <p class="sub">HIV Specialty Representatives · Quarter 3, 2026 (July 1 to September 30) · Your target bonus: <b>$9,000 per quarter</b><br><span style="font-size:8.5pt">Portfolio example: all names, products and figures are synthetic. The plan document governs if this summary differs.</span></p>
+
+  <h2>Your bonus in four steps</h2>
+  <div class="step"><div class="num">1</div><div><b>We count your prescriptions.</b> Every prescription from a prescriber in your territory's ZIP codes counts, every week.</div></div>
+  <div class="step"><div class="num">2</div><div><b>We compare them to your goal.</b> Attainment = quarter result ÷ quarter goal. 100% means you hit goal exactly.</div></div>
+  <div class="step"><div class="num">3</div><div><b>Attainment turns into a payout %</b> using the payout curve below, separately for each measure.</div></div>
+  <div class="step"><div class="num">4</div><div><b>We add up the three measures</b> by their weights, then adjust for any time you were not in the territory.</div></div>
+
+  <div class="cols">
+    <div>
+      <h2>What counts, and how much</h2>
+      <table>
+        <tr><th>Measure</th><th class="n">Weight</th><th class="n">At 100%</th></tr>
+        <tr><td>Lunaris LA <b>new patients</b> (NBRx)</td><td class="n">40%</td><td class="n">$3,600</td></tr>
+        <tr><td>Orvexa <b>new patients</b> (NBRx)</td><td class="n">35%</td><td class="n">$3,150</td></tr>
+        <tr><td>Orvexa total prescriptions (TRx)</td><td class="n">25%</td><td class="n">$2,250</td></tr>
+        <tr class="total"><td>Total</td><td class="n">100%</td><td class="n">$9,000</td></tr>
+      </table>
+      <p class="muted" style="margin:6px 0 0"><b>Why new patients count most:</b> patients usually stay on a working HIV regimen for years.
+        A new start or a switch to our brand is where growth comes from, so 75% of your bonus rewards it.</p>
+    </div>
+    <div>
+      <h2>The payout curve</h2>
+      <svg viewBox="0 0 330 172" width="100%" style="max-height:1.5in" role="img" aria-label="Payout curve: 0% below 85% attainment, 50% at 85%, 100% at 100%, 200% cap from 125%">
+        <g stroke="#e3e3e3"><line x1="40" x2="320" y1="140" y2="140" stroke="#bbb"/><line x1="40" x2="320" y1="105" y2="105"/>
+          <line x1="40" x2="320" y1="70" y2="70"/><line x1="40" x2="320" y1="35" y2="35"/></g>
+        <text x="34" y="143" text-anchor="end">0%</text><text x="34" y="108" text-anchor="end">50%</text>
+        <text x="34" y="73" text-anchor="end">100%</text><text x="34" y="38" text-anchor="end">200%</text>
+        <!-- x: 70%..150% -> 40..320 (3.5px per %) ; y: 0..200% -> 140..35 is NOT linear above 100%: use 0..100 -> 140..70, 100..200 -> 70..35 -->
+        <path d="M40,140 L92.5,140 L92.5,105 L145,70 L232.5,35 L320,35" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="92.5" cy="105" r="3.5" fill="#257de0"/><circle cx="145" cy="70" r="3.5" fill="#257de0"/><circle cx="232.5" cy="35" r="3.5" fill="#257de0"/>
+        <text x="96" y="120">85% → 50%</text><text x="149" y="85">100% → 100%</text><text x="226" y="29" text-anchor="end">125% → 200% (cap)</text>
+        <text x="40" y="158">70%</text><text x="92.5" y="158" text-anchor="middle">85%</text><text x="145" y="158" text-anchor="middle">100%</text>
+        <text x="232.5" y="158" text-anchor="middle">125%</text><text x="320" y="158" text-anchor="end">150%</text>
+        <text x="180" y="169" text-anchor="middle">Goal attainment</text>
+      </svg>
+      <ul>
+        <li><b>Below 85%</b>: that measure pays 0%.</li>
+        <li><b>85% to 100%</b>: pays 50% to 100%.</li>
+        <li><b>Above 100%</b>: every extra 1% of goal adds 4% of payout, up to <b>200%</b> at 125%.</li>
+      </ul>
+      <p class="muted" style="margin:2px 0 0;font-size:8.5pt">The vertical scale is compressed above 100% to fit.</p>
+    </div>
+  </div>
+
+  <h2>Worked example: Atlanta 03, full quarter</h2>
+  <table>
+    <tr><th>Measure</th><th class="n">Goal</th><th class="n">Result</th><th class="n">Attainment</th><th class="n">Payout %</th><th class="n">× Target $</th><th class="n">Bonus</th></tr>
+    <tr><td>Orvexa TRx</td><td class="n">594</td><td class="n">620</td><td class="n">104.4%</td><td class="n">117.5%</td><td class="n">$2,250</td><td class="n">$2,643.94</td></tr>
+    <tr><td>Orvexa NBRx</td><td class="n">87</td><td class="n">95</td><td class="n">109.2%</td><td class="n">136.8%</td><td class="n">$3,150</td><td class="n">$4,308.62</td></tr>
+    <tr><td>Lunaris LA NBRx</td><td class="n">56</td><td class="n">61</td><td class="n">108.9%</td><td class="n">135.7%</td><td class="n">$3,600</td><td class="n">$4,885.71</td></tr>
+    <tr class="total"><td colspan="6">Quarter bonus (131.5% of the $9,000 target)</td><td class="n">$11,838.27</td></tr>
+  </table>
+  <p class="muted" style="margin:6px 0 0">Example: Orvexa NBRx at 109.2% is 9.2 points above goal. 9.2 × 4 = 36.8, so the measure pays 136.8% of $3,150.
+    <i>(Figures from the synthetic 2026-Q3 run.)</i></p>
+
+  <div class="cols">
+    <div>
+      <h2>If you were not in the territory all quarter</h2>
+      <table>
+        <tr><th>Situation</th><th>How it works</th></tr>
+        <tr><td>Leave of absence</td><td>Bonus × (days worked ÷ 92). 56 days of leave → 36 ÷ 92 = 39% of the calculated bonus.</td></tr>
+        <tr><td>New hire</td><td>Paid from your start date if you have 30+ days in the quarter; otherwise the new-hire guarantee applies.</td></tr>
+        <tr><td>Transfer</td><td>Each territory's results count for the days you held it (for example 40 days + 52 days).</td></tr>
+        <tr><td>Leaving the company</td><td>You must be employed on September 30 to earn the quarter's bonus.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Checking your numbers</h2>
+      <div class="box">
+        <ul>
+          <li>Your <b>weekly scorecard</b> shows quarter-to-date results vs goal pace, your district and national rank, and your projected bonus.</li>
+          <li>Before any bonus is paid, every number goes through <b>16 quality checks</b> and two independent calculations that must match to the cent.</li>
+          <li>Think a prescriber is missing or credited to the wrong territory? Raise a <b>field inquiry</b> with Sales Operations before the quarter closes. Approved fixes are logged and applied to the next run.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "plan_name": "HIV Specialty Field Force IC Plan",
+  "quarter": "2026-Q3",
+  "quarter_start": "2026-07-01",
+  "quarter_end": "2026-09-30",
+  "first_week_ending": "2026-07-03",
+  "last_week_ending": "2026-09-25",
+  "prior_quarter_first_week_ending": "2026-04-03",
+  "prior_quarter_last_week_ending": "2026-06-26",
+  "weeks_in_quarter": 13,
+  "target_incentive_usd": 9000,
+  "components": [
+    {"component_id": "ORV_TRX",  "label": "Orvexa TRx",       "product": "ORVEXA",  "metric": "trx",  "weight": 0.25},
+    {"component_id": "ORV_NBRX", "label": "Orvexa NBRx",      "product": "ORVEXA",  "metric": "nbrx", "weight": 0.35},
+    {"component_id": "LUN_NBRX", "label": "Lunaris LA NBRx",  "product": "LUNARIS", "metric": "nbrx", "weight": 0.40}
+  ],
+  "legacy_plan_weights": {"ORV_TRX": 0.60, "ORV_NBRX": 0.20, "LUN_NBRX": 0.20},
+  "payout_curve": {
+    "threshold_attainment": 0.85,
+    "threshold_payout": 0.50,
+    "excellence_attainment": 1.25,
+    "cap_payout": 2.00
+  },
+  "eligibility": {
+    "must_be_employed_at_quarter_end": true,
+    "min_days_in_territory": 30,
+    "prorate_for_leave_of_absence": true
+  },
+  "qc_tolerances": {
+    "goal_vs_national_pct": 0.005,
+    "weekly_row_count_vs_median_pct": 0.05,
+    "attainment_high": 2.00,
+    "attainment_low": 0.50,
+    "payout_vs_budget_pct": 0.15
+  }
+}

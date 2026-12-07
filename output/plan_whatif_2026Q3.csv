@@ -1,0 +1,7 @@
+scenario,weights,total_payout_usd,avg_payout_pct_of_target,payout_spread_p90_p10,reps_zero_payout,growth_alignment_spearman,top_quartile_growers_avg_pct,bottom_quartile_growers_avg_pct
+Plan A: legacy TRx-weighted (60/20/20),ORV_TRX 60% / ORV_NBRX 20% / LUN_NBRX 20%,1011110.77,0.9731,0.8988,0,0.8429,1.3458,0.6137
+Plan B: proposed NBRx-weighted (25/35/40),ORV_TRX 25% / ORV_NBRX 35% / LUN_NBRX 40%,994351.96,0.9569,1.3153,0,0.9248,1.5256,0.3946
+"Plan B, threshold 90%",ORV_TRX 25% / ORV_NBRX 35% / LUN_NBRX 40%,925051.97,0.8912,1.386,6,0.9122,1.5067,0.2891
+"Plan B, threshold 80%",ORV_TRX 25% / ORV_NBRX 35% / LUN_NBRX 40%,1062953.51,1.0211,1.1321,0,0.9391,1.5301,0.529
+"Plan B, cap 150%",ORV_TRX 25% / ORV_NBRX 35% / LUN_NBRX 40%,872149.0,0.8398,1.0327,0,0.9185,1.2538,0.3829
+"Plan B, cap 250% at 137.5%",ORV_TRX 25% / ORV_NBRX 35% / LUN_NBRX 40%,1018451.03,0.9806,1.3936,0,0.9278,1.6143,0.3946

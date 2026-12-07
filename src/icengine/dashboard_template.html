@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Force IC Engine · 2026-Q3</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919; --text-secondary: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --neutral: #9a9a9a; --wash: rgba(37,125,224,0.10);
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d; --good-text: #006c10;
+  --accent: #1f3a5f; --chip: #eef3f9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --neutral: #6e6e6e; --wash: rgba(51,140,237,0.14);
+    --good-text: #53c556; --accent: #9dc8f7; --chip: #22303f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-primary);
+       font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 20px 28px 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; }
+header h1 { margin: 0; font-size: 22px; font-weight: 650; }
+header .sub { color: var(--text-secondary); font-size: 13px; }
+.badge { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+         border-radius: 999px; font-weight: 600; font-size: 13px; border: 1px solid var(--ring); background: var(--surface-1); }
+.badge .dot { width: 10px; height: 10px; border-radius: 50%; }
+nav { display: flex; gap: 4px; padding: 14px 28px 0; border-bottom: 1px solid var(--grid); overflow-x: auto; }
+nav button { background: none; border: 0; padding: 10px 14px; font: inherit; color: var(--text-secondary);
+             cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+main { padding: 20px 28px 48px; max-width: 1320px; }
+section[hidden] { display: none; }
+.grid { display: grid; gap: 16px; }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.card { background: var(--surface-1); border: 1px solid var(--ring); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.card h3 { margin: 0 0 2px; font-size: 14px; font-weight: 600; }
+.card .note { margin: 0 0 10px; color: var(--text-secondary); font-size: 12.5px; }
+.tile .label { color: var(--text-secondary); font-size: 12.5px; }
+.tile .value { font-size: 26px; font-weight: 600; margin-top: 2px; }
+.tile .delta { font-size: 12.5px; color: var(--text-secondary); margin-top: 2px; }
+.hero { grid-column: span 2; }
+.hero .value { font-size: 48px; line-height: 1.1; }
+@media (max-width: 640px) { .hero { grid-column: auto; } .hero .value { font-size: 36px; } }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 16px; }
+.row label { color: var(--text-secondary); font-size: 12.5px; display: flex; flex-direction: column; gap: 4px; }
+select, input[type=search] { font: inherit; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--axis);
+                             background: var(--surface-1); color: var(--text-primary); min-width: 160px; }
+button.btn { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--axis);
+             background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+button.btn.primary { background: var(--accent); color: var(--surface-1); border-color: var(--accent); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 12px; position: sticky; top: 0; background: var(--surface-1); }
+th.sortable { cursor: pointer; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.hl td { background: var(--chip); }
+.scroll { max-height: 520px; overflow: auto; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pill .ico { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center;
+             font-size: 10px; color: #fff; font-weight: 700; }
+.muted { color: var(--text-secondary); }
+.banner { display: flex; gap: 16px; align-items: center; padding: 14px 18px; border-radius: 10px;
+          background: var(--surface-1); border: 1px solid var(--ring); margin-bottom: 16px; }
+.banner .big { font-size: 20px; font-weight: 650; }
+.comp { display: flex; flex-direction: column; gap: 6px; }
+.meter { height: 8px; border-radius: 999px; background: var(--grid); position: relative; overflow: visible; margin: 6px 0 2px; }
+.meter > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--s1); }
+.meter > i { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text-primary); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--text-secondary); margin: 2px 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend i.line { height: 2px; border-radius: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-family: inherit; }
+svg .lbl { fill: var(--text-primary); font-size: 11.5px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+       border: 1px solid var(--ring); box-shadow: 0 4px 16px rgba(0,0,0,.12); border-radius: 8px;
+       padding: 8px 10px; font-size: 12.5px; max-width: 300px; display: none; }
+.slider { display: grid; grid-template-columns: 170px 1fr 64px; gap: 10px; align-items: center; margin: 8px 0; }
+.slider output { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+input[type=range] { width: 100%; accent-color: var(--s1); }
+details summary { cursor: pointer; color: var(--text-secondary); margin-top: 6px; }
+footer { color: var(--text-secondary); font-size: 12px; padding: 0 28px 28px; }
+@media print { nav, .row { display: none; } section[hidden] { display: block; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Field Force IC Engine</h1>
+    <div class="sub" id="subtitle"></div>
+  </div>
+  <div class="badge" id="badge"></div>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+  <!-- ======================================================= Overview -->
+  <section id="tab-overview">
+    <div class="grid g4" id="ov-tiles"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Payout as % of target</h3>
+        <p class="note">Eligible reps with a full quarter in one territory. Target incentive = 100%.</p>
+        <div id="ov-hist"></div></div>
+      <div class="card"><h3>Average payout % of target by district</h3>
+        <p class="note">Eligible reps, prorated target. The line marks 100% of target.</p>
+        <div id="ov-district"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Region and district rollup</h3>
+      <p class="note">Median goal attainment by component; payout vs budget uses prorated target incentive.</p>
+      <div id="ov-table"></div></div>
+  </section>
+
+  <!-- ======================================================= Field scorecard -->
+  <section id="tab-field" hidden>
+    <div class="row">
+      <label>Territory and rep<select id="fs-terr"></select></label>
+      <label>Week of quarter<select id="fs-week"></select></label>
+    </div>
+    <div class="grid g4" id="fs-tiles"></div>
+    <div class="grid g3" style="margin-top:16px" id="fs-comps"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3 id="fs-chart-title">Quarter-to-date vs goal pace</h3>
+        <p class="note">Cumulative actual against the linear goal pace (quarter goal x weeks / 13).</p>
+        <div class="row" style="margin:0 0 6px"><label>Component<select id="fs-comp"></select></label></div>
+        <div id="fs-chart"></div></div>
+      <div class="card"><h3 id="fs-board-title">District leaderboard</h3>
+        <p class="note">Ranked on composite pacing (plan-weighted). Highlighted row is the selected territory.</p>
+        <div class="scroll" id="fs-board"></div></div>
+    </div>
+  </section>
+
+  <!-- ======================================================= QC -->
+  <section id="tab-qc" hidden>
+    <div class="banner" id="qc-banner"></div>
+    <div class="grid g2">
+      <div class="card"><h3>Payout waterfall: uncorrected to released</h3>
+        <p class="note">Each fix switched on in turn. Totals in $K.</p>
+        <div class="legend"><span><i style="background:var(--s2)"></i>Overpayment prevented</span>
+          <span><i style="background:var(--s1)"></i>Underpayment corrected</span>
+          <span><i style="background:var(--neutral);border-radius:50%"></i>Total payout</span></div>
+        <div id="qc-waterfall"></div></div>
+      <div class="card"><h3>Rep payouts corrected before release</h3>
+        <p class="note">Every rep whose payout changed because of a QC fix.</p>
+        <div class="scroll" id="qc-reps"></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Check results</h3>
+      <p class="note">Input checks read the raw feeds; release checks read the payout calculation. Release requires zero open blockers.</p>
+      <div id="qc-table"></div></div>
+  </section>
+
+  <!-- ======================================================= What-if -->
+  <section id="tab-whatif" hidden>
+    <div class="grid g2">
+      <div class="card"><h3>Plan levers</h3>
+        <p class="note">Re-prices the actual 2026-Q3 results under a different plan. Weights are normalized to 100%.</p>
+        <div class="row" style="margin:6px 0 4px">
+          <button class="btn" id="wi-a">Plan A: legacy TRx-weighted</button>
+          <button class="btn primary" id="wi-b">Plan B: released NBRx-weighted</button>
+        </div>
+        <div id="wi-sliders"></div></div>
+      <div class="card"><h3>Payout curve</h3>
+        <p class="note">Payout % of target for one component at a given goal attainment.</p>
+        <div class="legend"><span><i class="line" style="background:var(--s1)"></i>Scenario</span>
+          <span><i class="line" style="background:var(--neutral)"></i>Released plan</span></div>
+        <div id="wi-curve"></div></div>
+    </div>
+    <div class="grid g4" style="margin-top:16px" id="wi-tiles"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Does the plan pay for growth?</h3>
+        <p class="note">Each dot is a full-quarter rep: new-patient (NBRx) growth vs Q2 against payout % of target.</p>
+        <div id="wi-scatter"></div></div>
+      <div class="card"><h3>Pre-computed scenarios</h3>
+        <p class="note">From the Python what-if run (output/plan_whatif_2026Q3.csv).</p>
+        <div class="scroll" id="wi-table"></div></div>
+    </div>
+  </section>
+
+  <!-- ======================================================= Payout file -->
+  <section id="tab-payouts" hidden>
+    <div class="row">
+      <label>Region<select id="pf-region"></select></label>
+      <label>Search<input type="search" id="pf-search" placeholder="Name, ID or territory"></label>
+      <button class="btn" id="pf-csv" style="align-self:flex-end">Download CSV</button>
+      <span class="muted" id="pf-count" style="align-self:flex-end"></span>
+    </div>
+    <div class="card"><div class="scroll" style="max-height:640px" id="pf-table"></div></div>
+  </section>
+</main>
+<footer>Synthetic data for a fictional HIV specialty sales force (products Orvexa and Lunaris LA are invented). Built with DuckDB SQL, Python and plain SVG.</footer>
+<div id="tip" role="status"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const M = DATA.meta, TARGET = M.target;
+const COMP = M.components.map(c => c.component_id);
+const CLABEL = Object.fromEntries(M.components.map(c => [c.component_id, c.label]));
+const WEIGHTS = Object.fromEntries(M.components.map(c => [c.component_id, c.weight]));
+
+// ---------------------------------------------------------------- formatting
+const $ = (s) => document.querySelector(s);
+const usd = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", {maximumFractionDigits: 0});
+const usd2 = (v) => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const usdK = (v) => (v < 0 ? "-$" : "$") + (Math.abs(v) / 1000).toFixed(1) + "K";
+const pct = (v, d = 1) => v == null || isNaN(v) ? "-" : (v * 100).toFixed(d) + "%";
+const sgn = (v, f) => (v > 0 ? "+" : v < 0 ? "-" : "") + f(Math.abs(v));
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const obj = (t) => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
+const median = (a) => { const s = a.filter(x => x != null).sort((x, y) => x - y); if (!s.length) return null;
+  const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+// ---------------------------------------------------------------- tooltip
+const tip = $("#tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => tip.style.display = "none";
+
+// ---------------------------------------------------------------- svg helpers
+const NS = "http://www.w3.org/2000/svg";
+function S(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svgRoot(el, w, h) { el.innerHTML = ""; return S("svg", {viewBox: `0 0 ${w} ${h}`, role: "img"}, el); }
+function niceTicks(max, n = 4) {
+  const raw = max / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const top = Math.ceil(max / step - 1e-9) * step, out = [];
+  for (let v = 0; v <= top + 1e-9; v += step) out.push(+v.toFixed(10)); return out;
+}
+// column with 4px rounded data-end, square at the baseline
+function colPath(x, y, w, h) {
+  const r = Math.min(4, w / 2, h);
+  return `M${x},${y + h} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h} Z`;
+}
+function barPathH(x, y, w, h, roundRight) {  // horizontal bar, rounded on its data end
+  const r = Math.min(4, h / 2, Math.abs(w));
+  if (w <= 0) return "";
+  return roundRight
+    ? `M${x},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x} Z`
+    : `M${x + w},${y} H${x + r} Q${x},${y} ${x},${y + r} V${y + h - r} Q${x},${y + h} ${x + r},${y + h} H${x + w} Z`;
+}
+
+function columnChart(el, items, opt = {}) {
+  const W = 620, H = opt.height || 260, m = {t: 16, r: 8, b: opt.rot ? 64 : 34, l: 44};
+  const svg = svgRoot(el, W, H), iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const maxV = Math.max(opt.minMax || 0, ...items.map(d => d.value)) * 1.08;
+  const ticks = niceTicks(maxV), top = ticks[ticks.length - 1];
+  const y = v => m.t + ih - v / top * ih;
+  ticks.forEach(t => {
+    S("line", {x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)"}, svg);
+    S("text", {x: m.l - 6, y: y(t) + 4, "text-anchor": "end"}, svg).textContent = opt.tick ? opt.tick(t) : t;
+  });
+  const band = iw / items.length, bw = Math.min(24, band - 2);
+  items.forEach((d, i) => {
+    const x = m.l + i * band + (band - bw) / 2, h = Math.max(0, y(0) - y(d.value));
+    const g = S("g", {}, svg);
+    S("rect", {x: m.l + i * band, y: m.t, width: band, height: ih, fill: "transparent"}, g);
+    if (h > 0) S("path", {d: colPath(x, y(d.value), bw, h), fill: d.color || "var(--s1)"}, g);
+    const lx = x + bw / 2, ly = H - m.b + 14;
+    const t = S("text", {x: lx, y: ly, "text-anchor": opt.rot ? "end" : "middle",
+      transform: opt.rot ? `rotate(-40 ${lx} ${ly})` : ""}, svg);
+    t.textContent = d.label;
+    if (d.top) S("text", {x: lx, y: y(d.value) - 5, "text-anchor": "middle", class: "lbl"}, svg).textContent = d.top;
+    g.addEventListener("mousemove", ev => showTip(d.tip, ev)); g.addEventListener("mouseleave", hideTip);
+  });
+  if (opt.ref != null) {
+    S("line", {x1: m.l, x2: W - m.r, y1: y(opt.ref), y2: y(opt.ref), stroke: "var(--text-primary)", "stroke-width": 1}, svg);
+    S("text", {x: W - m.r, y: y(opt.ref) - 5, "text-anchor": "end", class: "lbl"}, svg).textContent = opt.refLabel || "";
+  }
+}
+
+function lineChart(el, series, opt) {
+  const W = 620, H = 270, m = {t: 14, r: 64, b: 32, l: 52};
+  const svg = svgRoot(el, W, H), iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xs = opt.xs, maxY = Math.max(...series.flatMap(s => s.pts.map(p => p[1]))) * 1.08 || 1;
+  const ticks = niceTicks(maxY), top = ticks[ticks.length - 1];
+  const x = i => m.l + (xs.length === 1 ? iw / 2 : i / (xs.length - 1) * iw), y = v => m.t + ih - v / top * ih;
+  ticks.forEach(t => {
+    S("line", {x1: m.l, x2: m.l + iw, y1: y(t), y2: y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)"}, svg);
+    S("text", {x: m.l - 6, y: y(t) + 4, "text-anchor": "end"}, svg).textContent = opt.tick ? opt.tick(t) : t.toLocaleString();
+  });
+  xs.forEach((lab, i) => { if (i % (opt.every || 1) === 0 || i === xs.length - 1)
+    S("text", {x: x(i), y: H - 10, "text-anchor": "middle"}, svg).textContent = lab; });
+  if (opt.axisTitle) S("text", {x: m.l + iw / 2, y: H + 6, "text-anchor": "middle"}, svg).textContent = opt.axisTitle;
+  series.forEach(s => {
+    if (s.area) S("path", {d: `M${x(s.pts[0][0])},${y(0)} ` + s.pts.map(p => `L${x(p[0])},${y(p[1])}`).join(" ") +
+      ` L${x(s.pts[s.pts.length - 1][0])},${y(0)} Z`, fill: "var(--wash)"}, svg);
+    S("path", {d: s.pts.map((p, i) => `${i ? "L" : "M"}${x(p[0])},${y(p[1])}`).join(" "), fill: "none",
+      stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+    const last = s.pts[s.pts.length - 1];
+    S("circle", {cx: x(last[0]), cy: y(last[1]), r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2}, svg);
+    if (s.end) S("text", {x: x(last[0]) + 8, y: y(last[1]) + 4 + (s.dy || 0), class: "lbl"}, svg).textContent = s.end;
+  });
+  const cross = S("line", {y1: m.t, y2: m.t + ih, stroke: "var(--axis)", visibility: "hidden"}, svg);
+  const hit = S("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent"}, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(xs.length - 1, Math.round((px - m.l) / iw * (xs.length - 1))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    showTip(opt.tip(i), ev);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+}
+
+function scatter(el, pts, opt) {
+  const W = 620, H = 300, m = {t: 14, r: 12, b: 40, l: 48};
+  const svg = svgRoot(el, W, H), iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xmin = Math.min(...pts.map(p => p.x)), xmax = Math.max(...pts.map(p => p.x));
+  const ymax = Math.max(2.0, ...pts.map(p => p.y));
+  const x = v => m.l + (v - xmin) / (xmax - xmin) * iw, y = v => m.t + ih - v / ymax * ih;
+  [0, 0.5, 1, 1.5, 2].filter(t => t <= ymax).forEach(t => {
+    S("line", {x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)"}, svg);
+    S("text", {x: m.l - 6, y: y(t) + 4, "text-anchor": "end"}, svg).textContent = pct(t, 0);
+  });
+  const step = 0.1, x0 = Math.ceil(xmin / step) * step;
+  for (let t0 = x0; t0 <= xmax + 1e-9; t0 += step) {
+    const t = Math.round(t0 * 1000) / 1000;
+    S("line", {x1: x(t), x2: x(t), y1: m.t + ih, y2: m.t + ih + 4, stroke: "var(--axis)"}, svg);
+    S("text", {x: x(t), y: m.t + ih + 16, "text-anchor": "middle"}, svg).textContent = sgn(t, v => (v * 100).toFixed(0) + "%");
+  }
+  S("text", {x: m.l + iw / 2, y: H - 4, "text-anchor": "middle"}, svg).textContent = "New-patient growth, Q3 vs Q2";
+  if (xmin < 0 && xmax > 0) S("line", {x1: x(0), x2: x(0), y1: m.t, y2: m.t + ih, stroke: "var(--axis)"}, svg);
+  pts.forEach(p => {
+    const g = S("g", {}, svg);
+    S("circle", {cx: x(p.x), cy: y(p.y), r: 10, fill: "transparent"}, g);
+    S("circle", {cx: x(p.x), cy: y(p.y), r: 4.5, fill: "var(--s1)", stroke: "var(--surface-1)", "stroke-width": 2}, g);
+    g.addEventListener("mousemove", ev => showTip(p.tip, ev)); g.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function table(el, cols, rows, opt = {}) {
+  let sortKey = opt.sort ?? null, dir = opt.dir ?? 1;
+  const draw = () => {
+    let rs = rows.slice();
+    if (sortKey != null) rs.sort((a, b) => { const va = cols[sortKey].v(a), vb = cols[sortKey].v(b);
+      return (va > vb ? 1 : va < vb ? -1 : 0) * dir; });
+    el.innerHTML = `<table><thead><tr>${cols.map((c, i) =>
+      `<th class="${c.num ? "num " : ""}${opt.sortable ? "sortable" : ""}" data-i="${i}">${c.h}${sortKey === i ? (dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
+      <tbody>${rs.map(r => `<tr class="${opt.hl && opt.hl(r) ? "hl" : ""}">${cols.map(c =>
+        `<td class="${c.num ? "num" : ""}">${c.f ? c.f(r) : esc(c.v(r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (opt.sortable) el.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+      const i = +th.dataset.i; dir = sortKey === i ? -dir : (cols[i].num ? -1 : 1); sortKey = i; draw(); }));
+  };
+  draw();
+}
+
+const STATUS = {
+  PASS: ["var(--good)", "✓", "Pass"], RESOLVED: ["var(--good)", "✓", "Resolved"],
+  INFO: ["var(--s1)", "i", "Info"], REVIEWED: ["var(--warning)", "!", "Reviewed"], OPEN: ["var(--critical)", "✕", "Open"],
+};
+const pill = (s) => { const [c, i, l] = STATUS[s] || ["var(--neutral)", "?", s];
+  return `<span class="pill"><span class="ico" style="background:${c};${s === "REVIEWED" ? "color:#0b0b0b" : ""}">${i}</span>${l}</span>`; };
+const tile = (label, value, delta = "", hero = false) =>
+  `<div class="card tile${hero ? " hero" : ""}"><div class="label">${label}</div><div class="value">${value}</div><div class="delta">${delta}</div></div>`;
+
+// ---------------------------------------------------------------- data prep
+const reps = obj(DATA.reps);
+const qc = obj(DATA.qc), wf = obj(DATA.wf), ri = obj(DATA.ri), scen = obj(DATA.scen);
+const terr = DATA.terr.map(r => ({id: r[0], name: r[1], did: r[2], district: r[3], region: r[4],
+  goal: {ORV_TRX: r[5], ORV_NBRX: r[6], LUN_NBRX: r[7]}, actual: {ORV_TRX: r[8], ORV_NBRX: r[9], LUN_NBRX: r[10]},
+  att: {ORV_TRX: r[11], ORV_NBRX: r[12], LUN_NBRX: r[13]}}));
+const T = Object.fromEntries(terr.map(t => [t.id, t]));
+const sc = {}; DATA.sc.forEach(r => { (sc[r[0]] ||= [])[r[1] - 1] = {week: r[1], date: r[2], rep: r[3], emp: r[4],
+  comp: r[5], ORV_TRX: r[6], ORV_NBRX: r[7], LUN_NBRX: r[8], proj: r[9], nat: r[10], dist: r[11]}; });
+const scc = {}; DATA.scc.forEach(r => { ((scc[r[0]] ||= {})[r[1]] ||= [])[r[2] - 1] = {qtd: r[3], goal: r[4], qgoal: r[5], rem: r[6]}; });
+
+$("#subtitle").textContent = `${M.plan_name} · ${M.quarter} · 120 territories · synthetic data`;
+$("#badge").innerHTML = `<span class="dot" style="background:${M.released ? "var(--good)" : "var(--critical)"}"></span>${M.released ? "✓" : "✕"} ${M.decision}`;
+
+// ---------------------------------------------------------------- tabs
+const TABS = [["overview", "Overview"], ["field", "Field scorecard"], ["qc", "QC & release"], ["whatif", "Plan what-if"], ["payouts", "Payout file"]];
+$("#tabs").innerHTML = TABS.map(([id, l], i) => `<button role="tab" aria-selected="${i === 0}" data-t="${id}">${l}</button>`).join("");
+const rendered = {};
+function openTab(id) {
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === id));
+  TABS.forEach(([t]) => $("#tab-" + t).hidden = t !== id);
+  if (!rendered[id]) { RENDER[id](); rendered[id] = true; }
+  history.replaceState(null, "", "#" + id);
+}
+$("#tabs").addEventListener("click", e => { if (e.target.dataset.t) openTab(e.target.dataset.t); });
+
+// ---------------------------------------------------------------- Overview
+function renderOverview() {
+  const elig = reps.filter(r => r.eligible);
+  const paid = reps.reduce((s, r) => s + r.payout_usd, 0), budget = reps.reduce((s, r) => s + r.prorated_target_usd, 0);
+  const over = wf.reduce((s, r) => s + r.overpayment_prevented_usd, 0), under = wf.reduce((s, r) => s + r.underpayment_prevented_usd, 0);
+  const full = elig.filter(r => r.proration === 1 && r.n_segments === 1);
+  $("#ov-tiles").innerHTML =
+    tile("Total 2026-Q3 payout", usd(paid), `${sgn(paid / budget - 1, v => pct(v))} vs budget of ${usd(budget)}`, true) +
+    tile("Eligible reps", `${elig.length} of ${reps.length}`, `${reps.length - elig.length} ineligible (termination or under 30 days)`) +
+    tile("Median payout, full-quarter reps", pct(median(full.map(r => r.payout_usd / TARGET)), 0), `of the ${usd(TARGET)} quarterly target incentive`) +
+    tile("QC corrections before release", usd(over + under), `${usd(over)} overpayments prevented · ${usd(under)} underpayments corrected`);
+
+  const bins = Array.from({length: 8}, (_, i) => ({lo: i * 0.25, n: 0}));
+  full.forEach(r => { const p = r.payout_usd / TARGET; bins[Math.min(7, Math.floor(p / 0.25 + 1e-9))].n++; });
+  columnChart($("#ov-hist"), bins.map((b, i) => ({
+    label: `${b.lo * 100}–${b.lo * 100 + 25}%`, value: b.n, top: b.n ? String(b.n) : "",
+    tip: `<b>${b.lo * 100}% to ${i === 7 ? "200% (cap)" : `under ${b.lo * 100 + 25}%`}</b><br>${b.n} reps`})),
+    {rot: true, tick: t => t});
+
+  const byD = {};
+  reps.filter(r => r.eligible).forEach(r => { const d = (byD[r.district_name] ||= {pay: 0, tgt: 0, n: 0, region: r.region_name});
+    d.pay += r.payout_usd; d.tgt += r.prorated_target_usd; d.n++; });
+  const ds = Object.entries(byD).map(([k, v]) => ({k, ...v, p: v.pay / v.tgt})).sort((a, b) => b.p - a.p);
+  columnChart($("#ov-district"), ds.map(d => ({label: d.k, value: d.p,
+    tip: `<b>${d.k}</b> (${d.region})<br>${pct(d.p)} of target · ${usd(d.pay)} across ${d.n} reps`})),
+    {rot: true, ref: 1, refLabel: "100% of target", tick: t => pct(t, 0), minMax: 1});
+
+  const groups = {};
+  reps.forEach(r => { const k = r.region_name + "|" + r.district_name; (groups[k] ||= []).push(r); });
+  const rowsT = Object.entries(groups).map(([k, rs]) => {
+    const [region, district] = k.split("|"); const ts = terr.filter(t => t.district === district);
+    return {region, district, reps: rs.length, pay: rs.reduce((s, r) => s + r.payout_usd, 0),
+      budget: rs.reduce((s, r) => s + r.prorated_target_usd, 0),
+      a1: median(ts.map(t => t.att.ORV_TRX)), a2: median(ts.map(t => t.att.ORV_NBRX)), a3: median(ts.map(t => t.att.LUN_NBRX))};
+  }).sort((a, b) => (a.region + a.district).localeCompare(b.region + b.district));
+  table($("#ov-table"), [
+    {h: "Region", v: r => r.region}, {h: "District", v: r => r.district}, {h: "Reps", v: r => r.reps, num: 1},
+    {h: "Payout", v: r => r.pay, f: r => usd(r.pay), num: 1}, {h: "Budget", v: r => r.budget, f: r => usd(r.budget), num: 1},
+    {h: "vs budget", v: r => r.pay / r.budget - 1, f: r => sgn(r.pay / r.budget - 1, v => pct(v)), num: 1},
+    {h: "Orvexa TRx", v: r => r.a1, f: r => pct(r.a1), num: 1}, {h: "Orvexa NBRx", v: r => r.a2, f: r => pct(r.a2), num: 1},
+    {h: "Lunaris NBRx", v: r => r.a3, f: r => pct(r.a3), num: 1}], rowsT, {sortable: true});
+}
+
+// ---------------------------------------------------------------- Field scorecard
+function renderField() {
+  const sel = $("#fs-terr"), wk = $("#fs-week"), cp = $("#fs-comp");
+  sel.innerHTML = terr.map(t => `<option value="${t.id}">${t.name} · ${esc(sc[t.id][12].rep)}</option>`).join("");
+  wk.innerHTML = M.weeks.map((d, i) => `<option value="${i + 1}">Week ${i + 1} (ending ${d})</option>`).join("");
+  wk.value = 13;
+  cp.innerHTML = COMP.map(c => `<option value="${c}">${CLABEL[c]}</option>`).join("");
+  cp.value = "LUN_NBRX";
+  const start = reps.find(r => r.territory_id === "T-SE1-03") ? "T-SE1-03" : terr[0].id;
+  sel.value = start;
+  const draw = () => {
+    const tid = sel.value, w = +wk.value, s = sc[tid][w - 1], t = T[tid];
+    const nTerr = terr.length, nDist = terr.filter(x => x.did === t.did).length;
+    $("#fs-tiles").innerHTML =
+      tile("Composite pacing", pct(s.comp), `plan-weighted QTD attainment · week ${w} of 13`) +
+      tile("National rank", `#${s.nat} <span class="muted" style="font-size:15px">of ${nTerr}</span>`, "territories, on composite pacing") +
+      tile("District rank", `#${s.dist} <span class="muted" style="font-size:15px">of ${nDist}</span>`, t.district) +
+      tile("Projected quarter payout", usd(s.proj), `${pct(s.proj / TARGET, 0)} of target if pacing holds (full-quarter eligibility)`);
+    $("#fs-comps").innerHTML = COMP.map(c => {
+      const k = scc[tid][c][w - 1], p = s[c];
+      const fill = Math.min(1, (p || 0) / 1.5);
+      return `<div class="card comp"><h3>${CLABEL[c]} <span class="muted" style="font-weight:400">· weight ${pct(WEIGHTS[c], 0)}</span></h3>
+        <div style="font-size:24px;font-weight:600">${pct(p)} <span class="muted" style="font-size:13px;font-weight:400">of goal pace</span></div>
+        <div class="meter" title="Bar scale 0 to 150%; marker at 100%"><span style="width:${fill * 100}%"></span><i style="left:${100 / 1.5}%"></i></div>
+        <div class="muted">QTD ${Math.round(k.qtd).toLocaleString()} vs pace ${Math.round(k.goal).toLocaleString()} · quarter goal ${k.qgoal.toLocaleString()}</div>
+        <div class="muted">${k.rem > 0 ? `${Math.round(k.rem).toLocaleString()} more to reach 100% of quarter goal` : "Quarter goal reached"}</div></div>`;
+    }).join("");
+    const c = cp.value, arr = scc[tid][c];
+    $("#fs-chart-title").textContent = `${CLABEL[c]}: quarter-to-date vs goal pace`;
+    const pace = arr.map((k, i) => [i, k.qgoal * (i + 1) / 13]);
+    const act = arr.slice(0, w).map((k, i) => [i, k.qtd]);
+    lineChart($("#fs-chart"), [
+      {name: "Goal pace", color: "var(--neutral)", pts: pace, end: "Goal", dy: act[act.length - 1][1] > pace[12][1] ? 12 : -6},
+      {name: "QTD actual", color: "var(--s1)", pts: act, area: true, end: "Actual"}],
+      {xs: M.weeks.map((_, i) => "W" + (i + 1)), every: 2,
+       tip: i => `<b>Week ${i + 1}</b> (ending ${M.weeks[i]})<br>Goal pace: ${Math.round(pace[i][1]).toLocaleString()}` +
+         (i < w ? `<br>QTD actual: ${Math.round(arr[i].qtd).toLocaleString()} (${pct(arr[i].qtd / pace[i][1])})` : "<br><span class='muted'>after selected week</span>")});
+    $("#fs-board-title").textContent = `${t.district} district leaderboard · week ${w}`;
+    const board = terr.filter(x => x.did === t.did).map(x => ({id: x.id, name: x.name, ...sc[x.id][w - 1]}));
+    table($("#fs-board"), [
+      {h: "#", v: r => r.dist, num: 1}, {h: "Territory", v: r => r.name}, {h: "Rep", v: r => r.rep},
+      {h: "Composite", v: r => r.comp, f: r => pct(r.comp), num: 1},
+      {h: "Lunaris NBRx", v: r => r.LUN_NBRX, f: r => pct(r.LUN_NBRX), num: 1},
+      {h: "Proj. payout", v: r => r.proj, f: r => usd(r.proj), num: 1}], board, {sort: 0, dir: 1, hl: r => r.id === tid});
+  };
+  [sel, wk, cp].forEach(e => e.addEventListener("change", draw));
+  draw();
+}
+
+// ---------------------------------------------------------------- QC
+function renderQC() {
+  const recon = qc.find(r => r.check_id === "QC16");
+  const blockers = qc.filter(r => r.status === "OPEN" && r.severity === "Blocker").length;
+  const over = wf.reduce((s, r) => s + r.overpayment_prevented_usd, 0), under = wf.reduce((s, r) => s + r.underpayment_prevented_usd, 0);
+  $("#qc-banner").innerHTML = `<span class="pill" style="font-size:20px"><span class="ico" style="width:28px;height:28px;font-size:15px;background:${M.released ? "var(--good)" : "var(--critical)"}">${M.released ? "✓" : "✕"}</span></span>
+    <div><div class="big">${M.decision}</div><div class="muted">${qc.length} checks · ${blockers} open blockers ·
+    shadow calculation ${recon.records_after_fixes === 0 ? "matches the engine to the cent for every rep" : "has mismatches"} ·
+    ${usd(over)} overpayments prevented and ${usd(under)} underpayments corrected across ${ri.length} reps</div></div>`;
+
+  const W = 620, rowH = 34, m = {t: 8, r: 78, b: 26, l: 240};
+  const steps = wf.concat([{label: "Released for payroll", check_id: "", total_usd: wf[wf.length - 1].total_usd, final: true}]);
+  const H = m.t + m.b + rowH * steps.length, svg = svgRoot($("#qc-waterfall"), W, H), iw = W - m.l - m.r;
+  const vals = steps.map(r => r.total_usd), step = niceTicks(Math.max(...vals) - Math.min(...vals), 4)[1];
+  const lo = Math.floor(Math.min(...vals) / step) * step, hi = Math.ceil(Math.max(...vals) / step) * step;
+  const x = v => m.l + (v - lo) / (hi - lo) * iw;
+  for (let t = lo; t <= hi + 1e-6; t += step) {
+    S("line", {x1: x(t), x2: x(t), y1: m.t, y2: H - m.b, stroke: "var(--grid)"}, svg);
+    S("text", {x: x(t), y: H - 8, "text-anchor": "middle"}, svg).textContent = "$" + Math.round(t / 1000).toLocaleString("en-US") + "K";
+  }
+  let prev = null;
+  steps.forEach((r, i) => {
+    const y0 = m.t + i * rowH + 9, bh = 16, cy = y0 + bh / 2, g = S("g", {}, svg);
+    S("rect", {x: 0, y: m.t + i * rowH, width: W, height: rowH, fill: "transparent"}, g);
+    const name = r.final ? r.label : (r.check_id ? r.check_id + " · " : "") + r.label.replace("Uncorrected calculation (manual process)", "Uncorrected (manual process)");
+    S("text", {x: m.l - 10, y: y0 + 12, "text-anchor": "end", class: "lbl", "font-weight": (i === 0 || r.final) ? 600 : 400}, g).textContent = name;
+    if (i === 0 || r.final) {
+      S("circle", {cx: x(r.total_usd), cy, r: 5, fill: "var(--neutral)", stroke: "var(--surface-1)", "stroke-width": 2}, g);
+      S("text", {x: x(r.total_usd) + 10, y: y0 + 12, class: "lbl", "font-weight": 600}, g).textContent = usd(r.total_usd);
+    } else {
+      const a = Math.min(prev, r.total_usd), b = Math.max(prev, r.total_usd), w = Math.max(2, x(b) - x(a));
+      S("rect", {x: x(a), y: y0, width: w, height: bh, rx: 2, fill: r.delta_usd < 0 ? "var(--s2)" : "var(--s1)"}, g);
+      S("text", {x: x(b) + 6, y: y0 + 12, class: "lbl"}, g).textContent = sgn(r.delta_usd, usdK);
+    }
+    if (i > 0) S("line", {x1: x(prev), x2: x(prev), y1: y0 - 9, y2: cy, stroke: "var(--axis)"}, svg);
+    g.addEventListener("mousemove", ev => showTip(`<b>${esc(r.label)}</b>${r.check_id ? ` (${r.check_id})` : ""}<br>` +
+      (i && !r.final ? `Change ${usd2(r.delta_usd)} across ${r.reps_affected} rep(s)<br>` : "") + `Running total ${usd2(r.total_usd)}`, ev));
+    g.addEventListener("mouseleave", hideTip);
+    prev = r.total_usd;
+  });
+
+  table($("#qc-reps"), [
+    {h: "Fix", v: r => r.fix}, {h: "Rep", v: r => r.rep_name, f: r => `${esc(r.rep_name)} <span class="muted">${r.emp_id}</span>`},
+    {h: "Reason", v: r => r.label}, {h: "Before", v: r => r.before_usd, f: r => usd2(r.before_usd ?? 0), num: 1},
+    {h: "After", v: r => r.after_usd, f: r => usd2(r.after_usd ?? 0), num: 1},
+    {h: "Change", v: r => r.delta_usd, f: r => sgn(r.delta_usd, usd2), num: 1}], ri, {sortable: true});
+
+  const exBy = {}; DATA.ex.forEach(e => (exBy[e[0]] ||= []).push(e));
+  table($("#qc-table"), [
+    {h: "Check", v: r => r.check_id}, {h: "Name", v: r => r.name, f: r => {
+      const ex = exBy[r.check_id]; if (!ex) return esc(r.name);
+      return `${esc(r.name)}<details><summary>${r.records_flagged} record(s) flagged${ex[0][1] === "before corrections" ? " before corrections" : ""}</summary>
+        <div class="muted" style="font-size:12px">${ex.map(e => `${esc(e[2])}: ${esc(e[3])}`).join("<br>")}${r.records_flagged > ex.length ? "<br>…" : ""}</div></details>`; }},
+    {h: "Stage", v: r => r.stage}, {h: "Severity", v: r => r.severity},
+    {h: "Flagged", v: r => r.records_flagged, num: 1}, {h: "Status", v: r => r.status, f: r => pill(r.status)},
+    {h: "$ impact", v: r => r.usd_impact ?? 0, f: r => r.usd_impact == null ? "" : sgn(r.usd_impact, usd), num: 1},
+    {h: "Resolution", v: r => r.resolution, f: r => `<span class="muted">${esc(r.resolution)}</span>`}], qc);
+}
+
+// ---------------------------------------------------------------- What-if
+function curve(att, thr, thrPay, exc, cap) {
+  if (att == null || att < thr) return 0;
+  if (att < 1) return thrPay + (att - thr) / (1 - thr) * (1 - thrPay);
+  return Math.min(cap, 1 + (att - 1) / (exc - 1) * (cap - 1));
+}
+function ranks(a) {
+  const idx = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = new Array(a.length);
+  for (let i = 0; i < idx.length;) { let j = i; while (j + 1 < idx.length && idx[j + 1][0] === idx[i][0]) j++;
+    for (let k = i; k <= j; k++) r[idx[k][1]] = (i + j) / 2 + 1; i = j + 1; }
+  return r;
+}
+function pearson(a, b) {
+  const n = a.length, ma = a.reduce((s, v) => s + v, 0) / n, mb = b.reduce((s, v) => s + v, 0) / n;
+  let num = 0, da = 0, db = 0; for (let i = 0; i < n; i++) { num += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
+  return num / Math.sqrt(da * db);
+}
+function reprice(p) {
+  const tot = p.w.ORV_TRX + p.w.ORV_NBRX + p.w.LUN_NBRX || 1, pay = {};
+  DATA.seg.forEach(([emp, tid, a1, a2, a3, pro, elig]) => {
+    const atts = {ORV_TRX: a1, ORV_NBRX: a2, LUN_NBRX: a3};
+    let v = 0; if (elig) COMP.forEach(c => v += TARGET * (p.w[c] / tot) * curve(atts[c], p.thr, M.curve.threshold_payout, p.exc, p.cap) * pro);
+    pay[emp] = (pay[emp] || 0) + v;
+  });
+  return pay;
+}
+function renderWhatIf() {
+  const released = {w: {...WEIGHTS}, thr: M.curve.threshold_attainment, exc: M.curve.excellence_attainment, cap: M.curve.cap_payout};
+  const base = reprice(released), baseTot = Object.values(base).reduce((s, v) => s + v, 0);
+  const state = JSON.parse(JSON.stringify(released));
+  const defs = [
+    ["ORV_TRX", "Orvexa TRx weight", 0, 100, 5, v => v + "%"], ["ORV_NBRX", "Orvexa NBRx weight", 0, 100, 5, v => v + "%"],
+    ["LUN_NBRX", "Lunaris LA NBRx weight", 0, 100, 5, v => v + "%"], ["thr", "Threshold attainment", 70, 95, 1, v => v + "%"],
+    ["exc", "Cap reached at attainment", 110, 150, 2.5, v => v + "%"], ["cap", "Payout cap", 120, 300, 10, v => v + "%"]];
+  $("#wi-sliders").innerHTML = defs.map(([k, l, mn, mx, st]) =>
+    `<div class="slider"><span>${l}</span><input type="range" id="sl-${k}" min="${mn}" max="${mx}" step="${st}"><output id="o-${k}"></output></div>`).join("") +
+    `<div class="muted" id="wi-norm" style="font-size:12px"></div>`;
+  const get = k => COMP.includes(k) ? state.w[k] * 100 : state[k] * 100;
+  const set = (k, v) => COMP.includes(k) ? state.w[k] = v / 100 : state[k] = v / 100;
+  const sync = () => defs.forEach(([k, , , , , f]) => { $("#sl-" + k).value = get(k); $("#o-" + k).textContent = f(+get(k).toFixed(1)); });
+  const mark = (id) => ["#wi-a", "#wi-b"].forEach(b => $(b).classList.toggle("primary", b === id));
+  defs.forEach(([k]) => $("#sl-" + k).addEventListener("input", e => { set(k, +e.target.value); mark(null); sync(); draw(); }));
+  $("#wi-a").addEventListener("click", () => { Object.assign(state, JSON.parse(JSON.stringify(released))); state.w = {...M.legacy}; mark("#wi-a"); sync(); draw(); });
+  $("#wi-b").addEventListener("click", () => { Object.assign(state, JSON.parse(JSON.stringify(released))); mark("#wi-b"); sync(); draw(); });
+  const draw = () => {
+    const tot = state.w.ORV_TRX + state.w.ORV_NBRX + state.w.LUN_NBRX;
+    $("#wi-norm").textContent = tot ? `Normalized weights: ${COMP.map(c => `${CLABEL[c]} ${pct(state.w[c] / tot, 0)}`).join(" · ")}` : "Set at least one weight above 0%.";
+    const pay = reprice(state), total = Object.values(pay).reduce((s, v) => s + v, 0);
+    const pts = Object.entries(DATA.growth).map(([emp, g]) => { const r = reps.find(x => x.emp_id === emp);
+      return {x: g, y: pay[emp] / TARGET, tip: `<b>${esc(r.name)}</b> · ${esc(r.territory_name)}<br>New-patient growth ${sgn(g, v => pct(v))}<br>Payout ${usd(pay[emp])} (${pct(pay[emp] / TARGET, 0)} of target)`}; });
+    const rho = pearson(ranks(pts.map(p => p.y)), ranks(pts.map(p => p.x)));
+    const gs = pts.map(p => p.x).sort((a, b) => a - b), q1 = gs[Math.floor(gs.length * 0.25)], q3 = gs[Math.floor(gs.length * 0.75)];
+    const avg = a => a.reduce((s, v) => s + v, 0) / a.length;
+    const top = avg(pts.filter(p => p.x >= q3).map(p => p.y)), bot = avg(pts.filter(p => p.x <= q1).map(p => p.y));
+    $("#wi-tiles").innerHTML =
+      tile("Quarter cost", usd(total), Math.abs(total - baseTot) < 1 ? "Same as the released plan" : `${sgn(total - baseTot, usd)} vs released plan (${sgn(total / baseTot - 1, v => pct(v))})`) +
+      tile("Pay-for-growth alignment", rho.toFixed(2), "rank correlation of payout with new-patient growth (1.0 = perfect)") +
+      tile("Top-quartile growers", pct(top, 0), "average payout % of target") +
+      tile("Bottom-quartile growers", pct(bot, 0), `average payout % of target · gap ${pct(top - bot, 0)}`);
+    scatter($("#wi-scatter"), pts);
+    const xs = Array.from({length: 81}, (_, i) => 0.7 + i * 0.01);
+    lineChart($("#wi-curve"), [
+      {color: "var(--neutral)", pts: xs.map((a, i) => [i, curve(a, released.thr, M.curve.threshold_payout, released.exc, released.cap)])},
+      {color: "var(--s1)", pts: xs.map((a, i) => [i, curve(a, state.thr, M.curve.threshold_payout, state.exc, state.cap)])}],
+      {xs: xs.map(a => pct(a, 0)), every: 10, tick: t => pct(t, 0), axisTitle: "",
+       tip: i => `<b>Attainment ${pct(xs[i])}</b><br>Scenario: ${pct(curve(xs[i], state.thr, M.curve.threshold_payout, state.exc, state.cap), 0)}<br>Released: ${pct(curve(xs[i], released.thr, M.curve.threshold_payout, released.exc, released.cap), 0)}`});
+  };
+  sync(); draw();
+  table($("#wi-table"), [
+    {h: "Scenario", v: r => r.scenario}, {h: "Cost", v: r => r.total_payout_usd, f: r => usd(r.total_payout_usd), num: 1},
+    {h: "Alignment ρ", v: r => r.growth_alignment_spearman, f: r => r.growth_alignment_spearman.toFixed(2), num: 1},
+    {h: "Top quartile", v: r => r.top_quartile_growers_avg_pct, f: r => pct(r.top_quartile_growers_avg_pct, 0), num: 1},
+    {h: "Bottom quartile", v: r => r.bottom_quartile_growers_avg_pct, f: r => pct(r.bottom_quartile_growers_avg_pct, 0), num: 1},
+    {h: "Zero payout", v: r => r.reps_zero_payout, num: 1}], scen);
+}
+
+// ---------------------------------------------------------------- Payout file
+function renderPayouts() {
+  const reg = $("#pf-region"), q = $("#pf-search");
+  reg.innerHTML = `<option value="">All regions</option>` + [...new Set(reps.map(r => r.region_name))].map(r => `<option>${r}</option>`).join("");
+  const cols = [
+    {h: "Emp ID", v: r => r.emp_id}, {h: "Rep", v: r => r.name}, {h: "Territory", v: r => r.territory_name},
+    {h: "District", v: r => r.district_name},
+    {h: "Eligible", v: r => r.eligible, f: r => r.eligible ? "Yes" : `<span class="muted">No: ${esc(r.reason)}</span>`},
+    {h: "Paid days", v: r => r.paid_days, num: 1}, {h: "Proration", v: r => r.proration, f: r => pct(r.proration, 1), num: 1},
+    {h: "Orvexa TRx", v: r => r.orv_trx_usd, f: r => usd2(r.orv_trx_usd), num: 1},
+    {h: "Orvexa NBRx", v: r => r.orv_nbrx_usd, f: r => usd2(r.orv_nbrx_usd), num: 1},
+    {h: "Lunaris NBRx", v: r => r.lun_nbrx_usd, f: r => usd2(r.lun_nbrx_usd), num: 1},
+    {h: "Payout", v: r => r.payout_usd, f: r => `<b>${usd2(r.payout_usd)}</b>`, num: 1},
+    {h: "% of target", v: r => r.payout_usd / TARGET, f: r => pct(r.payout_usd / TARGET, 0), num: 1}];
+  let current = reps;
+  const draw = () => {
+    const s = q.value.trim().toLowerCase();
+    current = reps.filter(r => (!reg.value || r.region_name === reg.value) &&
+      (!s || [r.emp_id, r.name, r.territory_id, r.territory_name].some(v => String(v).toLowerCase().includes(s))));
+    $("#pf-count").textContent = `${current.length} reps · ${usd2(current.reduce((a, r) => a + r.payout_usd, 0))}`;
+    table($("#pf-table"), cols, current, {sortable: true});
+  };
+  reg.addEventListener("change", draw); q.addEventListener("input", draw);
+  $("#pf-csv").addEventListener("click", () => {
+    const keys = DATA.reps.cols, csv = [keys.join(",")].concat(current.map(r => keys.map(k => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+    a.download = "payout_file_2026Q3_filtered.csv"; a.click();
+  });
+  draw();
+}
+
+const RENDER = {overview: renderOverview, field: renderField, qc: renderQC, whatif: renderWhatIf, payouts: renderPayouts};
+const startTab = location.hash.slice(1);
+openTab(Object.hasOwn(RENDER, startTab) ? startTab : "overview");
+</script>
+</body>
+</html>

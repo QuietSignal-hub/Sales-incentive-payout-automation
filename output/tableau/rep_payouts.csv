@@ -1,0 +1,122 @@
+emp_id,first_name,last_name,territory_id,territory_name,district_id,district_name,region_id,region_name,n_segments,days_in_territory,loa_days,paid_days,proration,eligible,ineligible_reason,prorated_target_usd,orv_trx_usd,orv_nbrx_usd,lun_nbrx_usd,payout_usd
+E10001,Olivia,Silva,T-NE1-01,Boston 01,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1314.22,2643.98,0.0,3958.2
+E10002,Elena,Carter,T-NE1-02,Boston 02,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1474.14,0.0,4478.05,5952.19
+E10003,Yasmin,Sullivan,T-NE1-03,Boston 03,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3106.57,1972.43,0.0,5079.0
+E10004,Whitney,Quinn,T-NE1-04,Boston 04,NE1,Boston,NE,Northeast,1,92.0,21.0,71.0,0.7717391304347826,True,,6945.652173913043,1044.59,2755.11,0.0,3799.7
+E10005,Hiro,Foster,T-NE1-05,Boston 05,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3038.93,5026.6,5760.0,13825.52
+E10006,Anika,Delgado,T-NE1-06,Boston 06,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2259.93,5512.5,3493.81,11266.24
+E10007,Maya,Carter,T-NE1-07,Boston 07,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1200.47,1594.44,0.0,2794.92
+E10008,Lauren,Fischer,T-NE1-08,Boston 08,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1164.03,1914.71,4707.69,7786.43
+E10009,Michael,Russo,T-NE1-09,Boston 09,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2141.62,2835.0,1840.0,6816.62
+E10010,Nia,Kim,T-NE1-10,Boston 10,NE1,Boston,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1131.91,2751.27,0.0,3883.18
+E10011,Deepa,Hughes,T-NE2-01,New York 01,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2444.71,5144.24,0.0,7588.96
+E10012,Xavier,Morales,T-NE2-02,New York 02,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1775.48,2546.55,3062.69,7384.72
+E10013,Samantha,Hughes,T-NE2-03,New York 03,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2684.74,6300.0,6480.0,15464.74
+E10014,Whitney,Chen,T-NE2-04,New York 04,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2409.18,3255.88,2925.84,8590.91
+E10015,Sofia,Carter,T-NE2-05,New York 05,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2757.59,6300.0,7200.0,16257.59
+E10016,Daniel,Zhang,T-NE2-06,New York 06,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1522.54,0.0,1968.93,3491.47
+E10017,Aaliyah,Kim,T-NE2-07,New York 07,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1617.6,4662.0,0.0,6279.6
+E10018,Valerie,Turner,T-NE2-08,New York 08,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2521.26,6300.0,6025.26,14846.52
+E10019,Sofia,Okafor,T-NE2-09,New York 09,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2885.1,3584.48,3145.45,9615.03
+E10020,Isaac,Wright,T-NE2-10,New York 10,NE2,New York,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2250.0,3023.49,0.0,5273.49
+E10021,Brandon,Delgado,T-NE3-01,Philadelphia 01,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1234.62,0.0,0.0,1234.62
+E10022,Tariq,Foster,T-NE3-02,Philadelphia 02,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2363.4,0.0,3327.27,5690.67
+E10023,Priya,Williams,T-NE3-03,Philadelphia 03,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2606.78,4750.0,4800.0,12156.78
+E10024,Brandon,Kowalski,T-NE3-04,Philadelphia 04,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2967.39,3012.75,3463.64,9443.77
+E10026,Chloe,Jackson,T-NE3-05,Philadelphia 05,NE3,Philadelphia,NE,Northeast,1,45.0,0.0,45.0,0.4891304347826087,True,,4402.173913043478,805.1,1484.32,3521.74,5811.16
+E10027,Nia,Turner,T-NE3-06,Philadelphia 06,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1769.04,6300.0,5466.67,13535.7
+E10028,Maria,Diaz,T-NE3-07,Philadelphia 07,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2298.32,2824.42,5161.45,10284.19
+E10029,Isaac,Mitchell,T-NE3-08,Philadelphia 08,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2450.0,5523.91,0.0,7973.91
+E10030,Gabriel,Abbott,T-NE3-09,Philadelphia 09,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2497.83,0.0,2600.0,5097.83
+E10031,Marcus,Nakamura,T-NE3-10,Philadelphia 10,NE3,Philadelphia,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1302.63,0.0,4344.83,5647.46
+E10032,Elena,Yamamoto,T-NE4-01,Washington DC 01,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2023.55,2968.97,3113.51,8106.03
+E10033,Erin,Reed,T-NE4-02,Washington DC 02,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2453.48,1795.16,5593.85,9842.49
+E10034,Kayla,Fischer,T-NE4-03,Washington DC 03,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1413.67,0.0,0.0,1413.67
+E10035,Yasmin,Fischer,T-NE4-04,Washington DC 04,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1944.61,3066.67,0.0,5011.28
+E10036,Taylor,Tran,T-NE4-05,Washington DC 05,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2848.81,6300.0,5345.45,14494.26
+E10037,Erin,Kim,T-NE4-06,Washington DC 06,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2799.42,4233.87,7200.0,14233.29
+E10038,Brandon,Sullivan,T-NE4-07,Washington DC 07,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,0.0,1575.0,0.0,1575.0
+E10039,Derek,Torres,T-NE4-08,Washington DC 08,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1837.6,3242.65,2918.18,7998.42
+E10040,Rafael,Herrera,T-NE4-09,Washington DC 09,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3105.07,4862.62,0.0,7967.69
+E10041,Hannah,Quinn,T-NE4-10,Washington DC 10,NE4,Washington DC,NE,Northeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1869.05,0.0,0.0,1869.05
+E10042,Leila,Young,T-SE1-01,Atlanta 01,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1385.02,0.0,5136.0,6521.02
+E10043,Gabriel,Alvarez,T-SE1-02,Atlanta 02,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3013.73,6300.0,3600.0,12913.73
+E10044,Isaac,Turner,T-SE1-03,Atlanta 03,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2643.94,4308.62,4885.71,11838.27
+E10045,Brandon,Jackson,T-SE1-04,Atlanta 04,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2727.45,6300.0,5800.0,14827.45
+E10046,Carlos,Walker,T-SE1-05,Atlanta 05,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2324.73,1865.83,0.0,4190.56
+E10047,Daniel,Ramirez,T-SE1-06,Atlanta 06,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1739.53,6300.0,5400.0,13439.53
+E10048,Maya,Lee,T-SE1-07,Atlanta 07,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3061.35,2698.39,2652.63,8412.37
+E10049,Deepa,Rivera,T-SE1-08,Atlanta 08,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2771.28,4119.23,6560.75,13451.26
+E10050,Sean,Nguyen,T-SE1-09,Atlanta 09,SE1,Atlanta,SE,Southeast,1,92.0,56.0,36.0,0.391304347826087,True,,3521.7391304347825,1479.41,2180.77,1408.7,5068.87
+E10051,Sofia,Iyer,T-SE1-10,Atlanta 10,SE1,Atlanta,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1426.67,2678.09,5458.06,9562.83
+E10052,Amara,Reed,T-SE2-01,Charlotte 01,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3199.48,1776.17,5815.38,10791.03
+E10053,Daniel,Walker,T-SE2-02,Charlotte 02,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1864.23,0.0,0.0,1864.23
+E10054,Elena,Quinn,T-SE2-03,Charlotte 03,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1781.86,2100.0,2666.67,6548.53
+E10055,Omar,Thompson,T-SE2-04,Charlotte 04,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3021.84,6300.0,6387.1,15708.94
+E10056,Emeka,Kowalski,T-SE2-05,Charlotte 05,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2986.53,6078.17,0.0,9064.7
+E10057,Yasmin,Morales,T-SE2-06,Charlotte 06,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2587.8,5400.0,3247.06,11234.86
+E10058,Nathan,Coleman,T-SE2-07,Charlotte 07,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2839.09,5355.0,2711.11,10905.2
+E10059,Amara,Mendez,T-SE2-08,Charlotte 08,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2332.47,0.0,2358.62,4691.09
+E10060,Chloe,Lee,T-SE2-09,Charlotte 09,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2362.85,2216.67,0.0,4579.52
+E10061,Victor,Vargas,T-SE2-10,Charlotte 10,SE2,Charlotte,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1885.48,0.0,0.0,1885.48
+E10062,Trevor,Russo,T-SE3-01,Miami 01,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2855.77,6300.0,5308.47,14464.24
+E10063,Victor,Gupta,T-SE3-02,Miami 02,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,0.0,2765.85,0.0,2765.85
+E10064,Emeka,Williams,T-SE3-03,Miami 03,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2129.93,1847.67,4720.0,8697.6
+E10065,Xavier,Ramirez,T-SE3-04,Miami 04,SE3,Miami,SE,Southeast,1,38.0,0.0,38.0,0.41304347826086957,False,Not employed at quarter end,0.0,0.0,0.0,0.0,0.0
+E10069,Rafael,Patel,T-SE3-04,Miami 04,SE3,Miami,SE,Southeast,2,92.0,0.0,92.0,1.0,True,,9000.0,2442.21,1052.58,1214.91,4709.7
+E10066,Sean,Quinn,T-SE3-05,Miami 05,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2047.3,0.0,6872.73,8920.02
+E10067,Whitney,Zhang,T-SE3-06,Miami 06,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2068.3,0.0,0.0,2068.3
+E10068,Aisha,Diaz,T-SE3-07,Miami 07,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2693.35,3531.82,5428.57,11653.74
+E10070,Carlos,Abbott,T-SE3-08,Miami 08,SE3,Miami,SE,Southeast,1,17.0,0.0,17.0,0.18478260869565216,False,Fewer than 30 days in territory,0.0,0.0,0.0,0.0,0.0
+E10071,Kevin,Foster,T-SE3-09,Miami 09,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1911.29,2546.55,6274.29,10732.13
+E10072,Daniel,Alvarez,T-SE3-10,Miami 10,SE3,Miami,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2015.17,4238.89,0.0,6254.06
+E10073,Chloe,Ortiz,T-SE4-01,Houston 01,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1969.31,0.0,4962.16,6931.47
+E10074,Hannah,Coleman,T-SE4-02,Houston 02,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2533.33,5334.0,7200.0,15067.33
+E10075,Grace,Brooks,T-SE4-03,Houston 03,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2171.71,3690.0,0.0,5861.71
+E10076,Chloe,Garcia,T-SE4-04,Houston 04,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2291.22,6300.0,4320.0,12911.22
+E10077,Erin,Sanchez,T-SE4-05,Houston 05,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2164.36,6300.0,5572.6,14036.96
+E10078,Daniel,Rivera,T-SE4-06,Houston 06,SE4,Houston,SE,Southeast,1,92.0,35.0,57.0,0.6195652173913043,True,,5576.086956521739,1992.35,2992.5,4460.87,9445.72
+E10079,Emeka,Chen,T-SE4-07,Houston 07,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2087.92,0.0,0.0,2087.92
+E10080,Aisha,Vargas,T-SE4-08,Houston 08,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,1532.61,6300.0,4658.82,12491.43
+E10081,Maria,Zhang,T-SE4-09,Houston 09,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,2613.49,0.0,0.0,2613.49
+E10082,Nia,Sanchez,T-SE4-10,Houston 10,SE4,Houston,SE,Southeast,1,92.0,0.0,92.0,1.0,True,,9000.0,3144.78,3043.94,4220.69,10409.41
+E10083,Leila,Jackson,T-WE1-01,Los Angeles 01,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,3186.36,1622.73,0.0,4809.09
+E10084,Rohan,Gupta,T-WE1-02,Los Angeles 02,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2225.75,3564.47,7200.0,12990.23
+E10085,Marcus,Walker,T-WE1-03,Los Angeles 03,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2543.23,6300.0,7200.0,16043.23
+E10086,Priya,Foster,T-WE1-04,Los Angeles 04,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1364.64,5315.63,3600.0,10280.27
+E10087,Alejandro,Chen,T-WE1-05,Los Angeles 05,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2629.36,5107.28,2904.35,10640.99
+E10088,Priya,Mitchell,T-WE1-06,Los Angeles 06,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1523.13,0.0,6240.0,7763.13
+E10089,Michael,Hayes,T-WE1-07,Los Angeles 07,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2165.19,2415.0,5200.0,9780.19
+E10090,Omar,Ellis,T-WE1-08,Los Angeles 08,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1938.34,2980.65,6063.16,10982.14
+E10091,Xavier,Sanchez,T-WE1-09,Los Angeles 09,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2832.09,0.0,0.0,2832.09
+E10092,Michael,Tran,T-WE1-10,Los Angeles 10,WE1,Los Angeles,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2139.26,0.0,0.0,2139.26
+E10093,Yasmin,Coleman,T-WE2-01,San Francisco 01,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1953.05,4428.26,0.0,6381.32
+E10094,Elena,Russo,T-WE2-02,San Francisco 02,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,3484.59,4428.26,0.0,7912.85
+E10095,Olivia,Carter,T-WE2-03,San Francisco 03,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2339.55,2580.23,3600.0,8519.78
+E10096,Brandon,Nakamura,T-WE2-04,San Francisco 04,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2602.21,2954.35,6988.24,12544.8
+E10097,Erin,Ortiz,T-WE2-05,San Francisco 05,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1771.98,2611.54,5690.32,10073.84
+E10098,Imani,Abbott,T-WE2-06,San Francisco 06,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1437.79,1999.32,0.0,3437.1
+E10100,Rachel,Diaz,T-WE2-07,San Francisco 07,WE2,San Francisco,WE,West,1,73.0,0.0,73.0,0.7934782608695652,True,,7141.304347826087,2073.28,4998.91,2497.21,9569.41
+E10101,Whitney,Mendez,T-WE2-08,San Francisco 08,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1492.61,3537.69,0.0,5030.3
+E10102,Rafael,Brooks,T-WE2-09,San Francisco 09,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,3107.61,4847.87,4720.0,12675.48
+E10103,Michael,Nguyen,T-WE2-10,San Francisco 10,WE2,San Francisco,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2299.79,4421.56,6375.9,13097.26
+E10104,Elena,Zhang,T-WE3-01,Seattle 01,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1562.98,1869.51,0.0,3432.49
+E10105,Mina,Carter,T-WE3-02,Seattle 02,WE3,Seattle,WE,West,1,92.0,42.0,50.0,0.5434782608695652,True,,4891.304347826087,0.0,0.0,0.0,0.0
+E10106,Victor,Brooks,T-WE3-03,Seattle 03,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2267.58,0.0,5451.43,7719.01
+E10107,Nadia,Thompson,T-WE3-04,Seattle 04,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1945.68,3588.26,0.0,5533.94
+E10108,Daniel,Thompson,T-WE3-05,Seattle 05,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2936.1,2686.76,7200.0,12822.86
+E10109,Fatima,Abbott,T-WE3-06,Seattle 06,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2315.89,0.0,0.0,2315.89
+E10110,Aisha,Sullivan,T-WE3-07,Seattle 07,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2229.37,4014.71,5328.0,11572.07
+E10111,Rachel,Vargas,T-WE3-08,Seattle 08,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2726.07,2993.28,4581.82,10301.17
+E10112,Kayla,Okafor,T-WE3-09,Seattle 09,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2320.09,1650.0,5280.0,9250.09
+E10113,Deepa,Vargas,T-WE3-10,Seattle 10,WE3,Seattle,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2219.51,6210.0,2241.51,10671.02
+E10114,Wei,Ellis,T-WE4-01,Phoenix 01,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,3305.56,3945.79,7200.0,14451.35
+E10115,Nadia,Sanchez,T-WE4-02,Phoenix 02,WE4,Phoenix,WE,West,1,73.0,0.0,73.0,0.7934782608695652,False,Not employed at quarter end,0.0,0.0,0.0,0.0,0.0
+E10116,Elena,Coleman,T-WE4-03,Phoenix 03,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2996.19,6300.0,7200.0,16496.19
+E10117,Michael,Silva,T-WE4-04,Phoenix 04,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2813.57,4950.0,3435.62,11199.18
+E10118,Sofia,Quinn,T-WE4-05,Phoenix 05,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1207.22,0.0,0.0,1207.22
+E10119,Lauren,Sullivan,T-WE4-06,Phoenix 06,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2332.72,5201.16,7200.0,14733.88
+E10120,Nathan,Williams,T-WE4-07,Phoenix 07,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2163.19,0.0,2533.33,4696.53
+E10121,Maria,Okafor,T-WE4-08,Phoenix 08,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2431.11,5226.92,3440.0,11098.04
+E10122,Priya,Silva,T-WE4-09,Phoenix 09,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,2945.12,4341.89,5494.74,12781.75
+E10123,Sean,Russo,T-WE4-10,Phoenix 10,WE4,Phoenix,WE,West,1,92.0,0.0,92.0,1.0,True,,9000.0,1650.65,1837.5,4114.29,7602.43

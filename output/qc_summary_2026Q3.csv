@@ -1,0 +1,17 @@
+check_id,name,stage,area,severity,records_flagged,records_after_fixes,status,fix,usd_impact,resolution
+QC01,Duplicate Rx records,Input,Sales feed,Blocker,451,,RESOLVED,F1,-15830.66,Auto-dedupe on prescriber / product / week; notify data vendor of the re-sent file.
+QC02,Weekly feed volume vs trailing average,Input,Sales feed,Blocker,1,,RESOLVED,F1,,"Investigate the week; a spike usually means a re-sent file, a drop means a missing one."
+QC03,Negative weekly Rx (reversals),Input,Sales feed,Warning,6,,REVIEWED,,,"Reviewed: valid pharmacy reversals, kept in the net count."
+QC04,Prescriber ZIP not in alignment,Input,Alignment,Blocker,12,,RESOLVED,F2,14686.47,Alignment analyst adds the new ZIPs to the correct territory (approved adjustment).
+QC05,Roster territory not in territory master,Input,Roster & HR,Blocker,1,,RESOLVED,F3,7588.96,Roster analyst corrects the territory ID (approved adjustment).
+QC06,Overlapping territory assignments,Input,Roster & HR,Blocker,1,,RESOLVED,F4,,Close the open assignment at the HR termination date.
+QC07,Roster status vs HR termination date,Input,Roster & HR,Blocker,1,,RESOLVED,F4,-9960.29,"Eligibility follows the HR termination date, not the roster status field."
+QC08,Leave of absence in quarter,Input,Roster & HR,Info,4,,INFO,F5,-14808.77,Prorate payout by days on leave (plan rule R3).
+QC09,Vacant territory days,Input,Roster & HR,Info,5,,INFO,,,Sales still count toward the territory; nobody is paid for vacant days.
+QC10,Territory goals vs national control total,Input,Goals,Blocker,1,,RESOLVED,F6,-960.0,Trace the gap to the territory goal that does not tie out; reload the corrected goal.
+QC11,Missing or non-positive goals,Input,Goals,Blocker,0,,PASS,,,
+QC12,Attainment outliers (>200% or <50%),Release,Payout,Warning,4,0.0,RESOLVED,F6,,"Confirm goal and sales credit before releasing; outliers are usually data, not performance."
+QC13,Component payout within 0% .. cap,Release,Payout,Blocker,0,0.0,PASS,,,
+QC14,Total payout vs budget (+/-15%),Release,Payout,Warning,0,0.0,PASS,,,
+QC15,Eligibility integrity,Release,Payout,Blocker,1,0.0,RESOLVED,,,No payout to ineligible reps; every eligible rep maps to a valid territory.
+QC16,Shadow calculation (independent Python recompute),Release,Payout,Blocker,0,0.0,PASS,,,

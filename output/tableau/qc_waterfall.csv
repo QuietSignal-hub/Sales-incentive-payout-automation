@@ -1,0 +1,8 @@
+step,fix,label,check_id,total_usd,delta_usd,reps_affected,overpayment_prevented_usd,underpayment_prevented_usd
+0,F0,Uncorrected calculation (manual process),,1013636.23,0.0,0,0.0,0.0
+1,F1,Remove re-sent New York week,QC01,997805.57,-15830.66,9,15830.66,0.0
+2,F2,Credit prescribers on new ZIPs,QC04,1012492.04,14686.47,2,-0.0,14686.47
+3,F3,Fix mis-keyed roster territory,QC05,1020081.0,7588.96,1,-0.0,7588.96
+4,F4,Apply HR termination dates,QC07,1010120.71,-9960.29,1,9960.29,0.0
+5,F5,Prorate leaves of absence,QC08,995311.94,-14808.77,3,14808.77,0.0
+6,F6,Correct decimal-shifted goal,QC10,994351.94,-960.0,1,960.0,0.0

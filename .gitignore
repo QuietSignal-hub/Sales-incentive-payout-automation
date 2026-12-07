@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+deck/node_modules/
+dist/
+output/ic_engine.duckdb
+output/ic_engine.duckdb.wal
+.claude/
+.DS_Store
+~$*

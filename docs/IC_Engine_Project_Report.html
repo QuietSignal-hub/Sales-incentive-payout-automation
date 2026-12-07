@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Field Force IC Engine: Project report (2026-Q3)</title><style>
+@page { size: Letter; margin: 0.7in 0.75in 0.75in;
+  @bottom-left { content: "Field Force IC Engine · Project report · Synthetic data"; font: 8pt Helvetica, Arial, sans-serif; color: #5b6b73; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Helvetica, Arial, sans-serif; color: #5b6b73; } }
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 9.6pt/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #191919; margin: 0; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #134a58; font-weight: 700; }
+h2 { font-size: 17pt; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #134a58; break-after: avoid; }
+h2 .no { color: #0e7c86; margin-right: 8px; }
+h3 { font-size: 11.5pt; margin: 16px 0 6px; break-after: avoid; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 18px; } li { margin: 2px 0; }
+section { break-before: page; }
+section.flow { break-before: auto; margin-top: 22px; }
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.32; margin: 4px 0 10px; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+th { color: #5b6b73; font-weight: 600; border-bottom: 1.5px solid #c6cdd0; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.compact td, table.compact th { padding: 3px 5px; font-size: 8.2pt; }
+tr.total td { font-weight: 700; border-top: 1.5px solid #191919; border-bottom: none; }
+.muted { color: #5b6b73; }
+figure { margin: 6px 0 14px; break-inside: avoid; }
+figcaption { font-size: 8.4pt; color: #5b6b73; margin-top: 4px; }
+figcaption b { color: #191919; }
+svg text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10px; fill: #5b6b73; }
+svg text.val { fill: #191919; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+svg text.lbl { fill: #191919; font-size: 10.5px; }
+svg text.ax { font-size: 10px; fill: #5b6b73; }
+svg text.sm { font-size: 9px; }
+svg text.bt { font-size: 11px; font-weight: 700; }
+.legend { display: flex; gap: 16px; font-size: 8.4pt; color: #191919; margin: 0 0 4px; }
+.legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.legend .sw.ln { width: 16px; height: 0; border-top: 2.5px solid; border-radius: 0; vertical-align: 3px; }
+.legend .sw.dash { border-top-style: dashed; border-top-width: 2px; }
+.pill { display: inline-block; padding: 0 6px; border-radius: 8px; font-size: 7.6pt; font-weight: 700; letter-spacing: .02em; }
+.pill.pass, .pill.resolved { background: #e3f5ec; color: #0b6b45; }
+.pill.reviewed { background: #fdf1d8; color: #8a5a00; }
+.pill.info { background: #e5effb; color: #1d5fae; }
+.pill.open { background: #fde5e3; color: #a3231b; }
+.callout { background: #f3f7f7; border-left: 3px solid #0e7c86; padding: 9px 12px; margin: 8px 0 12px; break-inside: avoid; }
+.callout.warn { background: #fff8f2; border-left-color: #f47230; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0 14px; }
+.kpi { border: 1px solid #d5dde0; border-radius: 8px; padding: 9px 11px; break-inside: avoid; }
+.kpi .v { font: 700 17pt/1.1 Georgia, serif; color: #134a58; }
+.kpi .l { font-size: 8.2pt; color: #5b6b73; margin-top: 3px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.shot { width: 100%; border: 1px solid #d5dde0; border-radius: 6px; }
+code { font: 8.4pt Menlo, Consolas, monospace; background: #f1f3f4; padding: 0 3px; border-radius: 3px; }
+pre { font: 8.2pt/1.4 Menlo, Consolas, monospace; background: #f4f6f7; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; break-inside: avoid; }
+/* cover */
+.cover { height: 11in; overflow: hidden; padding: 0.9in 0.9in 0.6in; display: flex; flex-direction: column;
+  background: #134a58; color: #fff; }
+.cover .kicker { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: #9fd3d6; }
+.cover h1 { color: #fff; font-size: 34pt; line-height: 1.1; margin: 14px 0 12px; }
+.cover .sub { font-size: 13pt; color: #d7e7e9; max-width: 5.6in; }
+.cover .kpis { margin-top: auto; }
+.cover .shotwin { margin: 24px 0 22px; height: 3.55in; overflow: hidden; border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.35); flex: none; }
+.cover .shotwin img { width: 100%; display: block; }
+.crop { height: 2.85in; overflow: hidden; border: 1px solid #d5dde0; border-radius: 6px; }
+.crop img { width: 100%; display: block; }
+.cover .kpi { border-color: #3d6c78; background: #1a5868; }
+.cover .kpi .v { color: #fff; } .cover .kpi .l { color: #c4dadd; }
+.cover .meta { margin-top: 26px; font-size: 9.5pt; color: #c4dadd; display: flex; justify-content: space-between; }
+.cover .note { margin-top: 22px; font-size: 8.8pt; color: #c4dadd; border-top: 1px solid #3d6c78; padding-top: 10px; }
+/* contents */
+.toc { list-style: none; padding: 0; margin: 8px 0 18px; }
+.toc li { display: flex; align-items: baseline; padding: 5px 0; border-bottom: 1px dotted #c6cdd0; font-size: 10.5pt; }
+.toc li .t { flex: 1; } .toc li .pg { color: #5b6b73; font-variant-numeric: tabular-nums; }
+.toc li.sub { font-size: 9.4pt; padding-left: 18px; color: #5b6b73; }
+</style></head><body>
+<div class="cover">
+  <div class="kicker">Project report · Sales performance &amp; incentive compensation</div>
+  <h1>Field Force Incentive<br>Compensation Engine</h1>
+  <div class="sub">One quarterly IC cycle for a 120-territory pharma field force, automated end to end:
+    raw feeds, a QC gate, payout calculation, independent reconciliation, the payout file, a weekly
+    field scorecard and a plan-design what-if.</div>
+  <div class="shotwin"><img src="../deck/assets/dash_qc.png" alt="QC and release view of the dashboard"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">$994,352</div><div class="l">Released 2026-Q3 payout, 118 of 121 reps eligible</div></div>
+    <div class="kpi"><div class="v">$63.8K</div><div class="l">Payout errors caught before release, across 17 reps</div></div>
+    <div class="kpi"><div class="v">121 / 121</div><div class="l">Reps reconciled to the cent: SQL = Python = Excel</div></div>
+    <div class="kpi"><div class="v">16</div><div class="l">QC checks gate every release (11 are blockers)</div></div>
+  </div>
+  <div class="meta"><span><b style="color:#fff">Jayesh Patil</b> · MS Analytics</span><span>December 2026</span></div>
+  <div class="note"><b style="color:#fff">All data is synthetic.</b> The company, the HIV specialty sales force, the
+    products (Orvexa and Lunaris LA), reps, prescribers and ZIP alignment are fictional and generated by a seeded
+    script. Seven realistic data errors are planted on purpose so the QC layer has something real to catch.</div>
+</div>
+<section id="contents" style="break-before: page"><h2>Contents</h2><ul class="toc"><li><span class="t">1  Executive summary</span><span class="pg">3</span></li><li><span class="t">2  Business problem and objectives</span><span class="pg">4</span></li><li><span class="t">3  Data and scope</span><span class="pg">5</span></li><li><span class="t">4  Incentive plan design</span><span class="pg">6</span></li><li><span class="t">5  Solution architecture</span><span class="pg">7</span></li><li><span class="t">6  Quality control and release</span><span class="pg">8</span></li><li><span class="t">7  Reconciliation</span><span class="pg">10</span></li><li><span class="t">8  Cycle results</span><span class="pg">11</span></li><li><span class="t">9  Weekly field scorecard</span><span class="pg">12</span></li><li><span class="t">10  Plan design what-if</span><span class="pg">13</span></li><li><span class="t">11  Recommendations and next steps</span><span class="pg">14</span></li><li><span class="t">12  Limitations</span><span class="pg">14</span></li><li><span class="t">Appendix A: Deliverables and how to run</span><span class="pg">15</span></li><li><span class="t">Appendix B: QC check catalog and terms</span><span class="pg">16</span></li></ul>
+<div class="callout"><b>About this report.</b> It documents one complete IC cycle (2026-Q3) run by the Field Force IC
+Engine: what the cycle does, how the payout is calculated and checked, what the QC layer caught, and what the results
+and plan analysis show. Every figure is generated from the pipeline's own outputs by
+<code>src/icengine/build_report.py</code>, so the report always matches the run.</div>
+</section><section id="summary" class=""><h2><span class="no">1</span>Executive summary</h2>
+<p>Quarterly incentive compensation (IC) for a pharma field force is usually a manual cycle: paste the weekly
+prescription extract into Excel, look up each prescriber's territory, check hires and leaves by hand, apply the
+payout curve with nested formulas and email the file. Each step is a place where a silent error gets in, and in IC
+a silent error means a rep is paid the wrong amount.</p>
+<p>This project rebuilds that cycle as one reproducible run. A DuckDB SQL engine calculates attainment and payouts
+for 121 reps across 120 territories from 202,018 weekly prescription records.
+16 quality-control checks gate the release, an independent Python calculation and a formula-driven
+Excel workbook reconcile every payout, and the same tables feed a weekly field scorecard and a plan what-if.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">$994,352</div><div class="l">Released payout vs $1,040,478 target budget (-4.4%)</div></div>
+  <div class="kpi"><div class="v">$41.6K</div><div class="l">Overpayments prevented</div></div>
+  <div class="kpi"><div class="v">$22.3K</div><div class="l">Underpayments corrected</div></div>
+  <div class="kpi"><div class="v">ρ 0.92</div><div class="l">Rank correlation of payout with new-patient growth, NBRx plan (legacy plan 0.84)</div></div>
+</div>
+
+<h3>Key findings</h3>
+<ol>
+  <li><b>Uncorrected, the cycle would have paid $1,013,636</b>, $19,284 more than the
+    correct file, and the net figure hides errors in both directions: $41.6K of overpayments
+    and $22.3K of underpayments across 17 reps. Two reps would have been paid $0 by mistake.</li>
+  <li><b>Every planted error was caught before release.</b> Each was traced to a check, fixed through a logged
+    correction and priced on its own in the QC waterfall (section 6). The release decision was
+    <b>cleared for payroll</b> with 0 open blockers.</li>
+  <li><b>Three independent calculations agree</b> for 121 of 121 reps (largest difference
+    $0.00): the SQL engine, a pandas shadow calculation that shares no code with it, and an Excel
+    workbook with 3,080 live formulas.</li>
+  <li><b>Payout landed 4.4% under the target budget.</b> Northeast paid
+    88% of target; the lowest district is Boston at 74% and the highest
+    Atlanta at 119%.</li>
+  <li><b>The NBRx-weighted plan pays for growth.</b> Re-pricing the quarter under the legacy TRx-weighted plan costs
+    $16,759 more, yet pays top-quartile growers 135%
+    of target instead of 153%, and bottom-quartile growers 61%
+    instead of 39%.</li>
+</ol>
+
+<h3>Recommendations</h3>
+<ul>
+  <li>Run the input checks <b>when each feed lands</b>, not at quarter end, so a re-sent vendor file or an
+    unaligned ZIP is fixed in the week it appears and the weekly scorecard stays right.</li>
+  <li>Take eligibility from the <b>HR termination and leave feeds</b>, not the roster status field.</li>
+  <li>Keep the <b>NBRx-weighted plan</b> with the 85% threshold and the 200% cap (section 10).</li>
+  <li>Make a <b>second, independent calculation a release requirement</b>; it is cheap and it turns "we checked" into evidence.</li>
+</ul>
+</section><section id="problem" class=""><h2><span class="no">2</span>Business problem and objectives</h2>
+<p>An IC team owns two recurring deliverables: a <b>weekly</b> view that tells each rep where they stand against goal,
+and a <b>quarterly</b> payout file that goes to payroll. Both depend on the same chain of feeds (prescription data,
+alignment, roster, HR and goals), and every feed arrives with its own errors. The team's credibility with the field
+rests on getting that chain right every time and being able to explain any number a rep asks about.</p>
+<h3>Objectives</h3>
+<ol>
+  <li><b>Accuracy:</b> no payout is released until every blocking check passes and two independent calculations agree.</li>
+  <li><b>Traceability:</b> every adjustment is logged with a reason, an approver and a dollar impact.</li>
+  <li><b>Repeatability:</b> the whole cycle reruns from raw files with one command and gives identical results.</li>
+  <li><b>Explainability:</b> reps, managers and Finance each get the view they need, in their own terms.</li>
+</ol>
+<h3>From manual steps to a tested pipeline</h3>
+<table><thead><tr><th class="n">#</th><th>Typical manual step</th><th>What replaced it</th></tr></thead><tbody><tr><td class='n muted'>1</td><td>Paste the weekly Rx extract into Excel</td><td>Load all six feeds in one run (DuckDB, typed columns)</td></tr><tr><td class='n muted'>2</td><td>VLOOKUP every prescriber ZIP to a territory</td><td>Credit prescriber → ZIP → territory, plus approved alignment fixes</td></tr><tr><td class='n muted'>3</td><td>Check hires, leaves and terminations by hand</td><td>Eligibility rules R1–R5 written once, in SQL</td></tr><tr><td class='n muted'>4</td><td>Paste goals and compute attainment</td><td>Goals tie out to the national control total before use</td></tr><tr><td class='n muted'>5</td><td>Apply the payout curve with nested IFs</td><td>One curve macro used by every output</td></tr><tr><td class='n muted'>6</td><td>Spot-check, then email the payout file</td><td>16 QC checks and a shadow calculation gate the release</td></tr></tbody></table>
+<h3>How the project maps to the role</h3>
+<table><thead><tr><th style="width:38%">Responsibility</th><th>Evidence in this project</th></tr></thead><tbody><tr><td><b>Maintain and enhance manual field-ops processes</b></td><td>A six-step manual cycle became one tested, reproducible run (section 5)</td></tr><tr><td><b>Weekly and quarterly IC deliverables</b></td><td>Weekly scorecard and quarterly payout file from the same tables (sections 8–9)</td></tr><tr><td><b>Data management and quality control</b></td><td>16 checks, a logged corrections file and a dollar-priced waterfall (section 6)</td></tr><tr><td><b>Power BI or Tableau</b></td><td>Interactive dashboard, Tableau extracts and a build guide with Power BI DAX (appendix A)</td></tr><tr><td><b>Advanced Excel and SQL</b></td><td>DuckDB SQL engine; 3,080-formula reconciliation workbook (section 7)</td></tr><tr><td><b>Simplify technical concepts</b></td><td>One-page rep explainer, &quot;How your bonus is calculated&quot; (appendix A)</td></tr></tbody></table>
+</section><section id="data" class=""><h2><span class="no">3</span>Data and scope</h2>
+<p>The data covers one quarter, <b>2026-Q3</b> (2026-07-01 to 2026-09-30, 13 weeks), plus the prior quarter used
+for goal setting. The field force has <b>120 territories</b> in <b>12 districts</b> and
+<b>3 regions</b> (Northeast, Southeast, West), each district built on real city ZIP prefixes.</p>
+<table class=""><thead><tr><th class="">Feed</th><th class="">Grain</th><th class="n">Rows</th><th class="">Use in the cycle</th></tr></thead><tbody><tr><td>Weekly Rx (Xponent-style)</td><td>Prescriber × product × week</td><td class="n">202,018</td><td>TRx, NRx and NBRx actuals</td></tr><tr><td>Prescriber master</td><td>Prescriber</td><td class="n">2,465</td><td>ZIP code and specialty</td></tr><tr><td>ZIP-to-territory alignment</td><td>ZIP</td><td class="n">903</td><td>Credits each prescriber to one territory</td></tr><tr><td>Field roster</td><td>Rep × territory assignment</td><td class="n">124</td><td>Who covers which territory, and when</td></tr><tr><td>HR leave feed</td><td>Rep × leave period</td><td class="n">5</td><td>Proration for leaves of absence</td></tr><tr><td>Territory goals</td><td>Territory × component</td><td class="n">360</td><td>Attainment denominator, with a national control total</td></tr></tbody></table>
+<h3>How the synthetic data is generated</h3>
+<p><code>generate_data.py</code> builds the feeds from a fixed random seed, so every run reproduces the same numbers
+to the cent. Prescriber volumes follow a skewed distribution (a few high writers, many low ones); each territory has
+its own growth trend; and goals are set with the same 70/30 method the plan document describes. The roster
+includes the situations a real quarter brings: new hires, a termination, a mid-quarter transfer, vacancies and four
+leaves of absence.</p>
+<h3>Seven planted errors</h3>
+<p>Real feeds are messy, so the generator plants the kinds of errors an IC analyst sees most often. The engine is not
+told where they are; the checks have to find them.</p>
+<table class=""><thead><tr><th class="n">#</th><th class="">Planted error</th><th class="">Caught by</th></tr></thead><tbody><tr><td class="n">1</td><td>Vendor re-sent one week of New York data (451 duplicate rows)</td><td>QC01, QC02</td></tr><tr><td class="n">2</td><td>12 prescribers moved to ZIPs missing from the alignment</td><td>QC04</td></tr><tr><td class="n">3</td><td>Rep keyed into a non-existent territory (T-NE2-11)</td><td>QC05, QC15</td></tr><tr><td class="n">4</td><td>Terminated rep still shown as Active in the roster</td><td>QC07</td></tr><tr><td class="n">5</td><td>Territory assignment never closed when a rep left</td><td>QC06</td></tr><tr><td class="n">6</td><td>Leaves of absence recorded but not prorated</td><td>QC08</td></tr><tr><td class="n">7</td><td>Territory goal loaded with a decimal shift</td><td>QC10, QC12</td></tr></tbody></table>
+</section><section id="plan" class=""><h2><span class="no">4</span>Incentive plan design</h2>
+<p>The plan pays a <b>$9,000 quarterly target incentive</b> at 100% attainment on every component. Because
+people living with HIV usually stay on a working regimen for years, total prescriptions (TRx) mostly reflect patients
+who started long ago. New-to-brand prescriptions (NBRx), meaning a new patient or a switch, are where growth comes from,
+so 75% of the target rides on NBRx.</p>
+<h3>Components and weights</h3>
+<div class="two">
+  <div><table class=""><thead><tr><th class="">Component</th><th class="n">Weight</th><th class="n">Target at 100%</th></tr></thead><tbody><tr><td>Lunaris LA NBRx</td><td class="n">40%</td><td class="n">$3,600</td></tr><tr><td>Orvexa NBRx</td><td class="n">35%</td><td class="n">$3,150</td></tr><tr><td>Orvexa TRx</td><td class="n">25%</td><td class="n">$2,250</td></tr><tr class='total'><td>Total</td><td class='n'>100%</td><td class='n'>$9,000</td></tr></tbody></table></div>
+  <div><p><b>Orvexa</b> is a mature once-daily oral regimen: the plan rewards keeping the base (TRx) and winning
+    switches (NBRx). <b>Lunaris LA</b> is a long-acting injectable in launch: the plan rewards new starts and switches.</p>
+    <p class="muted">Each component has its own curve: a miss on one does not cancel a win on another.</p></div>
+</div>
+<h3>Payout curve, applied to each component</h3>
+<figure><svg viewBox="0 0 640 162" width="100%" role="img" aria-label="Payout curve" xmlns="http://www.w3.org/2000/svg"><line x1="50" x2="620" y1="126.0" y2="126.0" stroke="#bbb"/><text x="42" y="130.0" text-anchor="end">0%</text><line x1="50" x2="620" y1="100.54545454545455" y2="100.54545454545455" stroke="#e3e3e3"/><text x="42" y="104.54545454545455" text-anchor="end">50%</text><line x1="50" x2="620" y1="75.0909090909091" y2="75.0909090909091" stroke="#e3e3e3"/><text x="42" y="79.0909090909091" text-anchor="end">100%</text><line x1="50" x2="620" y1="49.63636363636364" y2="49.63636363636364" stroke="#e3e3e3"/><text x="42" y="53.63636363636364" text-anchor="end">150%</text><line x1="50" x2="620" y1="24.181818181818187" y2="24.181818181818187" stroke="#e3e3e3"/><text x="42" y="28.181818181818187" text-anchor="end">200%</text><text x="50.0" y="142" text-anchor="middle">70%</text><text x="131.4285714285715" y="142" text-anchor="middle">80%</text><text x="212.85714285714292" y="142" text-anchor="middle">90%</text><text x="294.28571428571433" y="142" text-anchor="middle">100%</text><text x="375.71428571428584" y="142" text-anchor="middle">110%</text><text x="457.14285714285717" y="142" text-anchor="middle">120%</text><text x="538.5714285714287" y="142" text-anchor="middle">130%</text><text x="620.0" y="142" text-anchor="middle">140%</text><text x="335.0" y="158" text-anchor="middle" class="ax">Goal attainment</text><line x1="172.14285714285717" x2="172.14285714285717" y1="126.0" y2="100.54545454545455" stroke="#9aa5ab" stroke-dasharray="3 3"/><path d="M50.0,126.0 L172.14285714285717,126.0" fill="none" stroke="#257de0" stroke-width="2.5"/><path d="M172.14285714285717,100.54545454545455 L294.28571428571433,75.0909090909091 L497.8571428571429,24.181818181818187 L620.0,24.181818181818187" fill="none" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="172.14285714285717" cy="100.54545454545455" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="180.14285714285717" y="114.54545454545455" text-anchor="start" class="lbl">Threshold: 85% pays 50%</text><circle cx="294.28571428571433" cy="75.0909090909091" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="302.28571428571433" y="89.0909090909091" text-anchor="start" class="lbl">Goal: 100% pays 100%</text><circle cx="497.8571428571429" cy="24.181818181818187" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/><text x="487.8571428571429" y="14.181818181818187" text-anchor="end" class="lbl">Cap: 125% pays 200%</text></svg><figcaption><b>Figure 1.</b> No payout below 85%; each +1% of attainment above goal adds +4% of payout, up to the 200% cap.</figcaption></figure>
+<pre>payout %   = 0                                           if attainment &lt; 85%
+           = 50% + (attainment - 85%) / 15% x 50%      if 85% &lt;= attainment &lt; 100%
+           = min(200%, 100% + (attainment - 100%) / 25% x 100%)   if attainment &gt;= 100%
+rep payout = sum over segments and components of $9,000 x weight x payout % x paid days / 92</pre>
+<h3>Eligibility</h3>
+<table class="compact"><thead><tr><th class="">Rule</th><th class=""></th><th class="">Detail</th></tr></thead><tbody><tr><td>R1</td><td>Employed at quarter end</td><td>The HR termination date decides, not the roster status field.</td></tr><tr><td>R2</td><td>Minimum time in role</td><td>At least 30 days in a territory during the quarter.</td></tr><tr><td>R3</td><td>Leave of absence</td><td>Payout prorated by paid days ÷ 92 (days in territory minus approved leave).</td></tr><tr><td>R4</td><td>Transfers</td><td>Paid on each territory&#x27;s results, weighted by days in each (one segment per territory).</td></tr><tr><td>R5</td><td>Vacancies</td><td>Sales in a vacant territory still count toward it; nobody is paid for vacant days.</td></tr></tbody></table>
+<h3>Goal setting</h3>
+<p>Territory share of the national forecast goal = <b>70% of its prior-quarter share + 30% of its share of HIV
+market potential</b>, so untapped markets get stretch goals. Goals must tie to the national total within
+0.5% (QC10).</p>
+</section><section id="architecture" class=""><h2><span class="no">5</span>Solution architecture</h2>
+<figure><svg viewBox="0 0 680 300" width="100%" role="img" aria-label="Pipeline architecture" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6b73"/></marker></defs><rect x="0" y="40" width="128" height="150" rx="8" fill="#f3f6f7" stroke="#c9d3d6"/><text x="10" y="58" class="bt" fill="#134a58">Raw feeds</text><text x="10" y="74" class="sm">Weekly Rx</text><text x="10" y="87" class="sm">Prescriber master</text><text x="10" y="100" class="sm">ZIP alignment</text><text x="10" y="113" class="sm">Roster</text><text x="10" y="126" class="sm">HR leave</text><text x="10" y="139" class="sm">Goals + national</text><text x="10" y="152" class="sm">total</text><rect x="0" y="222" width="128" height="62" rx="8" fill="#fff8f2" stroke="#f2c7a8"/><text x="10" y="240" class="bt" fill="#134a58">Corrections log</text><text x="10" y="256" class="sm">Approved fixes with</text><text x="10" y="269" class="sm">reason, approver, date</text><rect x="160" y="40" width="120" height="92" rx="8" fill="#eef7f7" stroke="#9cc9cc"/><text x="170" y="58" class="bt" fill="#134a58">Input QC gate</text><text x="170" y="74" class="sm">QC01–QC11</text><text x="170" y="87" class="sm">duplicates, ZIPs,</text><text x="170" y="100" class="sm">roster vs HR,</text><text x="170" y="113" class="sm">goal tie-out</text><rect x="306" y="10" width="200" height="280" rx="10" fill="none" stroke="#0e7c86" stroke-dasharray="5 4"/><text x="316" y="28" class="bt" fill="#0e7c86">DuckDB SQL engine</text><rect x="320" y="40" width="172" height="48" rx="8" fill="#ffffff" stroke="#c9d3d6"/><text x="330" y="58" class="bt" fill="#134a58">01 Staging</text><text x="330" y="74" class="sm">clean, dedupe, credit</text><rect x="320" y="102" width="172" height="48" rx="8" fill="#ffffff" stroke="#c9d3d6"/><text x="330" y="120" class="bt" fill="#134a58">02 Eligibility</text><text x="330" y="136" class="sm">segments, R1–R4, LOA</text><line x1="406" y1="88" x2="406" y2="101" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><rect x="320" y="164" width="172" height="48" rx="8" fill="#ffffff" stroke="#c9d3d6"/><text x="330" y="182" class="bt" fill="#134a58">03 Payout</text><text x="330" y="198" class="sm">attainment, curve macro</text><line x1="406" y1="150" x2="406" y2="163" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><rect x="320" y="226" width="172" height="48" rx="8" fill="#ffffff" stroke="#c9d3d6"/><text x="330" y="244" class="bt" fill="#134a58">04 Scorecard</text><text x="330" y="260" class="sm">weekly QTD pacing, ranks</text><line x1="406" y1="212" x2="406" y2="225" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><rect x="536" y="40" width="144" height="92" rx="8" fill="#eef7f7" stroke="#9cc9cc"/><text x="546" y="58" class="bt" fill="#134a58">Release QC gate</text><text x="546" y="74" class="sm">QC12–QC15 checks</text><text x="546" y="87" class="sm">QC16 shadow calc</text><text x="546" y="100" class="sm">(pandas, no shared</text><text x="546" y="113" class="sm">code)</text><rect x="536" y="160" width="144" height="124" rx="8" fill="#f2f7ff" stroke="#a9c8ef"/><text x="546" y="178" class="bt" fill="#134a58">Outputs</text><text x="546" y="194" class="sm">Payout file</text><text x="546" y="207" class="sm">QC &amp; release report</text><text x="546" y="220" class="sm">Excel reconciliation</text><text x="546" y="233" class="sm">Weekly scorecard</text><text x="546" y="246" class="sm">Dashboard</text><text x="546" y="259" class="sm">Tableau extracts</text><line x1="128" y1="86" x2="158" y2="86" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><line x1="280" y1="86" x2="318" y2="64" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><line x1="128" y1="253" x2="318" y2="74" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><line x1="492" y1="188" x2="534" y2="100" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><line x1="608" y1="132" x2="608" y2="158" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/><line x1="492" y1="250" x2="534" y2="236" stroke="#5b6b73" stroke-width="1.5" marker-end="url(#ah)"/></svg><figcaption><b>Figure 2.</b> Pipeline. Input checks run on the raw feeds; the SQL engine applies approved corrections in staging; release checks and the shadow calculation run on the calculated payouts before any output is written.</figcaption></figure>
+<h3>The SQL engine</h3>
+<p>The engine is four layers of DuckDB views, each a plain SQL file that can be read and reviewed on its own:</p>
+<ul>
+  <li><b>01 Staging</b> types and cleans each feed, removes duplicates, and credits prescriptions from prescriber to
+    ZIP to territory, applying approved corrections from <code>data/corrections/</code>.</li>
+  <li><b>02 Eligibility</b> splits each rep's quarter into territory segments, applies termination and minimum-days
+    rules from HR dates, and computes leave proration.</li>
+  <li><b>03 Payout</b> computes attainment per territory and component and applies a single
+    <code>payout_curve</code> macro, then sums segments into the rep payout file.</li>
+  <li><b>04 Scorecard</b> builds weekly quarter-to-date pacing, projected payout and district and national ranks.</li>
+</ul>
+<h3>Every fix is a flag</h3>
+<p>Each data fix (dedupe, alignment additions, roster correction, HR term dates, leave proration, goal correction) is a
+switch in a <code>run_flags</code> table. The pipeline first runs with every fix off, which reproduces what a manual
+process would have paid, then turns the fixes on one at a time. The difference at each step is that fix's exact
+dollar impact and list of affected reps: the QC waterfall in section 6.</p>
+<h3>Reproducible by construction</h3>
+<ul>
+  <li>The full cycle (load, QC, calculation, shadow calculation, outputs, Excel and dashboard) runs in under 1.5 seconds.</li>
+  <li>Regenerating the data from the seed and rerunning gives byte-identical payout files.</li>
+  <li>22 automated tests cover the payout curve in SQL and Python, detection of every planted error, the eligibility rules,
+    the release decision, three-way reconciliation and the cap.</li>
+</ul>
+</section><section id="qc" class=""><h2><span class="no">6</span>Quality control and release</h2>
+<p>16 checks run every cycle in two gates. <b>Input checks</b> (QC01–QC11) test the raw feeds before
+anything is calculated. <b>Release checks</b> (QC12–QC16) test the calculated payouts, including a full independent
+recalculation. A blocker must pass, or be resolved through a logged correction, before the file is released.</p>
+<div class="callout"><b>Release decision: cleared for payroll.</b> 4 checks passed outright,
+9 found issues that were resolved through approved corrections,
+1 was reviewed and accepted (valid pharmacy reversals), and
+2 are informational (leaves and vacancies, handled by plan rules). Open blockers: 0.</div>
+<table class="compact"><thead><tr><th class="">Check</th><th class="">Name</th><th class="">Stage</th><th class="">Severity</th><th class="n">Flagged</th><th class="">Status</th><th class="n">$ impact</th></tr></thead><tbody><tr><td>QC01</td><td>Duplicate Rx records</td><td>Input</td><td>Blocker</td><td class="n">451</td><td><span class="pill resolved">RESOLVED</span></td><td class="n">-$15,831</td></tr><tr><td>QC02</td><td>Weekly feed volume vs trailing average</td><td>Input</td><td>Blocker</td><td class="n">1</td><td><span class="pill resolved">RESOLVED</span></td><td class="n muted">–</td></tr><tr><td>QC03</td><td>Negative weekly Rx (reversals)</td><td>Input</td><td>Warning</td><td class="n">6</td><td><span class="pill reviewed">REVIEWED</span></td><td class="n muted">–</td></tr><tr><td>QC04</td><td>Prescriber ZIP not in alignment</td><td>Input</td><td>Blocker</td><td class="n">12</td><td><span class="pill resolved">RESOLVED</span></td><td class="n">$14,686</td></tr><tr><td>QC05</td><td>Roster territory not in territory master</td><td>Input</td><td>Blocker</td><td class="n">1</td><td><span class="pill resolved">RESOLVED</span></td><td class="n">$7,589</td></tr><tr><td>QC06</td><td>Overlapping territory assignments</td><td>Input</td><td>Blocker</td><td class="n">1</td><td><span class="pill resolved">RESOLVED</span></td><td class="n muted">–</td></tr><tr><td>QC07</td><td>Roster status vs HR termination date</td><td>Input</td><td>Blocker</td><td class="n">1</td><td><span class="pill resolved">RESOLVED</span></td><td class="n">-$9,960</td></tr><tr><td>QC08</td><td>Leave of absence in quarter</td><td>Input</td><td>Info</td><td class="n">4</td><td><span class="pill info">INFO</span></td><td class="n">-$14,809</td></tr><tr><td>QC09</td><td>Vacant territory days</td><td>Input</td><td>Info</td><td class="n">5</td><td><span class="pill info">INFO</span></td><td class="n muted">–</td></tr><tr><td>QC10</td><td>Territory goals vs national control total</td><td>Input</td><td>Blocker</td><td class="n">1</td><td><span class="pill resolved">RESOLVED</span></td><td class="n">-$960</td></tr><tr><td>QC11</td><td>Missing or non-positive goals</td><td>Input</td><td>Blocker</td><td class="n">0</td><td><span class="pill pass">PASS</span></td><td class="n muted">–</td></tr><tr><td>QC12</td><td>Attainment outliers (&gt;200% or &lt;50%)</td><td>Release</td><td>Warning</td><td class="n">4</td><td><span class="pill resolved">RESOLVED</span></td><td class="n muted">–</td></tr><tr><td>QC13</td><td>Component payout within 0% .. cap</td><td>Release</td><td>Blocker</td><td class="n">0</td><td><span class="pill pass">PASS</span></td><td class="n muted">–</td></tr><tr><td>QC14</td><td>Total payout vs budget (+/-15%)</td><td>Release</td><td>Warning</td><td class="n">0</td><td><span class="pill pass">PASS</span></td><td class="n muted">–</td></tr><tr><td>QC15</td><td>Eligibility integrity</td><td>Release</td><td>Blocker</td><td class="n">1</td><td><span class="pill resolved">RESOLVED</span></td><td class="n muted">–</td></tr><tr><td>QC16</td><td>Shadow calculation (independent Python recompute)</td><td>Release</td><td>Blocker</td><td class="n">0</td><td><span class="pill pass">PASS</span></td><td class="n muted">–</td></tr></tbody></table>
+<p class="muted">Dollar impact is the change in total payout when that check's fix is applied, from the waterfall below.
+Flagged counts for release checks are taken on the uncorrected run, where those checks fired.</p>
+
+<h3>What each fix was worth</h3>
+<figure><div class="legend"><span><span class="sw" style="background:#f47230"></span>Overpayment prevented ($41.6K)</span><span><span class="sw" style="background:#257de0"></span>Underpayment corrected ($22.3K)</span></div><svg viewBox="0 0 640 182" width="100%" role="img" aria-label="Payout change by fix" xmlns="http://www.w3.org/2000/svg"><line x1="269.297042945926" x2="269.297042945926" y1="6" y2="156" stroke="#e3e3e3"/><text x="269.297042945926" y="171" text-anchor="middle">-$15K</text><line x1="318.53136196395064" x2="318.53136196395064" y1="6" y2="156" stroke="#e3e3e3"/><text x="318.53136196395064" y="171" text-anchor="middle">-$10K</text><line x1="367.7656809819753" x2="367.7656809819753" y1="6" y2="156" stroke="#e3e3e3"/><text x="367.7656809819753" y="171" text-anchor="middle">-$5K</text><line x1="417.0" x2="417.0" y1="6" y2="156" stroke="#999"/><text x="417.0" y="171" text-anchor="middle">$0</text><line x1="466.2343190180247" x2="466.2343190180247" y1="6" y2="156" stroke="#e3e3e3"/><text x="466.2343190180247" y="171" text-anchor="middle">+$5K</text><line x1="515.4686380360494" x2="515.4686380360494" y1="6" y2="156" stroke="#e3e3e3"/><text x="515.4686380360494" y="171" text-anchor="middle">+$10K</text><line x1="564.702957054074" x2="564.702957054074" y1="6" y2="156" stroke="#e3e3e3"/><text x="564.702957054074" y="171" text-anchor="middle">+$15K</text><text x="190" y="21" text-anchor="end">Remove re-sent New York week</text><text x="190" y="33" text-anchor="end" class="sm">QC01 · 9 reps</text><path d="M417.0,14 H265.11764705882354 Q261.11764705882354,14 261.11764705882354,18 V23 Q261.11764705882354,27 265.11764705882354,27 H417.0 Z" fill="#f47230"/><text x="255.11764705882354" y="23.5" text-anchor="end" class="val">-$15,831</text><text x="190" y="46" text-anchor="end">Credit prescribers on new ZIPs</text><text x="190" y="58" text-anchor="end" class="sm">QC04 · 2 reps</text><path d="M417.0,39 H557.6156698457297 Q561.6156698457297,39 561.6156698457297,43 V48 Q561.6156698457297,52 557.6156698457297,52 H417.0 Z" fill="#257de0"/><text x="567.6156698457297" y="48.5" text-anchor="start" class="val">+$14,686</text><text x="190" y="71" text-anchor="end">Fix mis-keyed roster territory</text><text x="190" y="83" text-anchor="end" class="sm">QC05 · 1 rep</text><path d="M417.0,64 H487.7274555310057 Q491.7274555310057,64 491.7274555310057,68 V73 Q491.7274555310057,77 487.7274555310057,77 H417.0 Z" fill="#257de0"/><text x="497.7274555310057" y="73.5" text-anchor="start" class="val">+$7,589</text><text x="190" y="96" text-anchor="end">Apply HR termination dates</text><text x="190" y="108" text-anchor="end" class="sm">QC07 · 1 rep</text><path d="M417.0,89 H322.9223809255918 Q318.9223809255918,89 318.9223809255918,93 V98 Q318.9223809255918,102 322.9223809255918,102 H417.0 Z" fill="#f47230"/><text x="312.9223809255918" y="98.5" text-anchor="end" class="val">-$9,960</text><text x="190" y="121" text-anchor="end">Prorate leaves of absence</text><text x="190" y="133" text-anchor="end" class="sm">QC08 · 3 reps</text><path d="M417.0,114 H275.1800587110894 Q271.1800587110894,114 271.1800587110894,118 V123 Q271.1800587110894,127 275.1800587110894,127 H417.0 Z" fill="#f47230"/><text x="265.1800587110894" y="123.5" text-anchor="end" class="val">-$14,809</text><text x="190" y="146" text-anchor="end">Correct decimal-shifted goal</text><text x="190" y="158" text-anchor="end" class="sm">QC10 · 1 rep</text><path d="M417.0,139 H411.54701074853926 Q407.54701074853926,139 407.54701074853926,143 V148 Q407.54701074853926,152 411.54701074853926,152 H417.0 Z" fill="#f47230"/><text x="401.54701074853926" y="148.5" text-anchor="end" class="val">-$960</text></svg><figcaption><b>Figure 3.</b> Change in total payout as each fix is applied in turn, from the uncorrected $1,013,636 to the released $994,352. The net change is only $19,284; the gross error is $63.8K.</figcaption></figure>
+<ul>
+  <li><b>Duplicates and HR status are overpayment risks.</b> The re-sent New York week inflated nine reps' actuals, and
+    a terminated rep still marked Active would have received a full payout.</li>
+  <li><b>Alignment and roster errors are underpayment risks</b>, and the worst kind for trust: two reps would have
+    been paid $0 for a quarter they worked.</li>
+  <li><b>The cap limited one error.</b> The decimal-shifted goal produced 1,183% attainment, but the 200% cap held the
+    overpayment to $960. A release check (QC12) flags any attainment
+    above 200% or below 50% so a goal error is caught even when the cap hides it.</li>
+</ul>
+<h3>Rep-level corrections</h3>
+<p>17 reps' payouts changed; each change traces to a fix and to the corrections log (reason, approver, date).</p>
+<table class="compact"><thead><tr><th class="">Fix</th><th class="">Rep</th><th class="">Name</th><th class="n">Before</th><th class="n">After</th><th class="n">Change</th></tr></thead><tbody><tr><td>Remove re-sent New York week</td><td>E10012</td><td>Xavier Morales</td><td class="n">$8,920.91</td><td class="n">$7,384.72</td><td class="n">-$1,536.19</td></tr><tr><td>Remove re-sent New York week</td><td>E10013</td><td>Samantha Hughes</td><td class="n">$16,832.22</td><td class="n">$15,464.74</td><td class="n">-$1,367.48</td></tr><tr><td>Remove re-sent New York week</td><td>E10014</td><td>Whitney Chen</td><td class="n">$10,210.53</td><td class="n">$8,590.91</td><td class="n">-$1,619.62</td></tr><tr><td>Remove re-sent New York week</td><td>E10015</td><td>Sofia Carter</td><td class="n">$17,018.98</td><td class="n">$16,257.59</td><td class="n">-$761.39</td></tr><tr><td>Remove re-sent New York week</td><td>E10016</td><td>Daniel Zhang</td><td class="n">$6,350.89</td><td class="n">$3,491.47</td><td class="n">-$2,859.42</td></tr><tr><td>Remove re-sent New York week</td><td>E10017</td><td>Aaliyah Kim</td><td class="n">$7,933.31</td><td class="n">$6,279.60</td><td class="n">-$1,653.71</td></tr><tr><td>Remove re-sent New York week</td><td>E10018</td><td>Valerie Turner</td><td class="n">$16,389.13</td><td class="n">$14,846.52</td><td class="n">-$1,542.61</td></tr><tr><td>Remove re-sent New York week</td><td>E10019</td><td>Sofia Okafor</td><td class="n">$11,912.07</td><td class="n">$9,615.03</td><td class="n">-$2,297.04</td></tr><tr><td>Remove re-sent New York week</td><td>E10020</td><td>Isaac Wright</td><td class="n">$7,466.69</td><td class="n">$5,273.49</td><td class="n">-$2,193.20</td></tr><tr><td>Credit prescribers on new ZIPs</td><td>E10054</td><td>Elena Quinn</td><td class="n">$0.00</td><td class="n">$6,548.53</td><td class="n">$6,548.53</td></tr><tr><td>Credit prescribers on new ZIPs</td><td>E10108</td><td>Daniel Thompson</td><td class="n">$4,684.92</td><td class="n">$12,822.86</td><td class="n">$8,137.94</td></tr><tr><td>Fix mis-keyed roster territory</td><td>E10011</td><td>Deepa Hughes</td><td class="n">$0.00</td><td class="n">$7,588.96</td><td class="n">$7,588.96</td></tr><tr><td>Apply HR termination dates</td><td>E10115</td><td>Nadia Sanchez</td><td class="n">$9,960.29</td><td class="n">$0.00</td><td class="n">-$9,960.29</td></tr><tr><td>Prorate leaves of absence</td><td>E10004</td><td>Whitney Quinn</td><td class="n">$4,923.55</td><td class="n">$3,799.70</td><td class="n">-$1,123.85</td></tr><tr><td>Prorate leaves of absence</td><td>E10050</td><td>Sean Nguyen</td><td class="n">$12,953.79</td><td class="n">$5,068.87</td><td class="n">-$7,884.92</td></tr><tr><td>Prorate leaves of absence</td><td>E10078</td><td>Daniel Rivera</td><td class="n">$15,245.72</td><td class="n">$9,445.72</td><td class="n">-$5,800.00</td></tr><tr><td>Correct decimal-shifted goal</td><td>E10088</td><td>Priya Mitchell</td><td class="n">$8,723.13</td><td class="n">$7,763.13</td><td class="n">-$960.00</td></tr></tbody></table>
+</section><section id="recon" class=""><h2><span class="no">7</span>Reconciliation</h2>
+<p>A payout file is only as trustworthy as the evidence that it is right. Three calculations, built separately,
+must agree before release.</p>
+<table><thead><tr><th>Calculation</th><th>How it is built</th><th>Role</th><th class="n">Agrees</th></tr></thead><tbody>
+<tr><td><b>DuckDB SQL engine</b></td><td>Views over the raw feeds plus the corrections log</td><td>System of record</td><td class="n">–</td></tr>
+<tr><td><b>Python shadow calculation</b></td><td>pandas, written separately, shares no code or SQL with the engine</td><td>Release check QC16</td><td class="n">121 / 121</td></tr>
+<tr><td><b>Excel workbook</b></td><td>3,080 live formulas: SUMIFS, INDEX/MATCH and the curve as a formula</td><td>Finance and audit review</td><td class="n">121 / 121</td></tr>
+</tbody></table>
+<p>The largest difference between the engine and the shadow calculation is <b>$0.00</b>. The workbook's
+summary sheet compares every rep's formula-derived payout with the engine's and shows <b>RECONCILED</b> only when all
+121 match; an automated test evaluates the workbook's formulas and asserts that status.</p>
+<h3>What is in the workbook</h3>
+<p>Sheets: README, Plan, Territory_Results, Segments, Rep_Reconciliation, Summary, QC_Checks, QC_Waterfall. Plan inputs are blue, cross-sheet links green, and every payout is a formula that traces back
+to the plan inputs, so changing the cap or a weight on the Plan sheet reprices the whole book. This is the form most
+Finance partners want to audit: no code, every number clickable.</p>
+<div class="callout warn"><b>Why three and not one?</b> Each calculation catches a different kind of mistake. The shadow
+calculation catches logic errors in the SQL; the workbook catches anything that only looks right in code and lets a
+non-technical reviewer check a single rep by hand.</div>
+</section><section id="results" class=""><h2><span class="no">8</span>Cycle results</h2>
+<p>The released file pays <b>$994,351.94</b> to 118 eligible reps, 4.4% under
+the $1,040,478 target budget (the sum of each eligible rep's prorated target). Release check QC14 requires the
+total to land within ±15% of budget; it passed.</p>
+<table class=""><thead><tr><th class="">Region</th><th class="n">Reps</th><th class="n">Eligible</th><th class="n">Payout</th><th class="n">Target</th><th class="n">% of target</th></tr></thead><tbody><tr><td>Northeast</td><td class="n">40</td><td class="n">40</td><td class="n">$309,342</td><td class="n">$353,348</td><td class="n">88%</td></tr><tr><td>Southeast</td><td class="n">41</td><td class="n">39</td><td class="n">$339,622</td><td class="n">$342,098</td><td class="n">99%</td></tr><tr><td>West</td><td class="n">40</td><td class="n">39</td><td class="n">$345,388</td><td class="n">$345,033</td><td class="n">100%</td></tr><tr class='total'><td>Total</td><td class="n">121</td><td class="n">118</td><td class="n">$994,352</td><td class="n">$1,040,478</td><td class="n">96%</td></tr></tbody></table>
+<div class="two">
+  <div>
+    <h3>Payout by district</h3>
+    <figure><svg viewBox="0 0 330 270" width="100%" role="img" aria-label="Payout as % of target by district" xmlns="http://www.w3.org/2000/svg"><line x1="92.0" x2="92.0" y1="6" y2="246" stroke="#e3e3e3"/><text x="92.0" y="261" text-anchor="middle">0%</text><line x1="128.8" x2="128.8" y1="6" y2="246" stroke="#e3e3e3"/><text x="128.8" y="261" text-anchor="middle">25%</text><line x1="165.60000000000002" x2="165.60000000000002" y1="6" y2="246" stroke="#e3e3e3"/><text x="165.60000000000002" y="261" text-anchor="middle">50%</text><line x1="202.39999999999998" x2="202.39999999999998" y1="6" y2="246" stroke="#e3e3e3"/><text x="202.39999999999998" y="261" text-anchor="middle">75%</text><line x1="239.20000000000002" x2="239.20000000000002" y1="6" y2="246" stroke="#e3e3e3"/><text x="239.20000000000002" y="261" text-anchor="middle">100%</text><line x1="276.0" x2="276.0" y1="6" y2="246" stroke="#e3e3e3"/><text x="276.0" y="261" text-anchor="middle">125%</text><line x1="239.20000000000002" x2="239.20000000000002" y1="4" y2="246" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 3"/><text x="84" y="20.0" text-anchor="end">Atlanta</text><path d="M92.0,10 H262.5497804444444 Q266.5497804444444,10 266.5497804444444,14 V18 Q266.5497804444444,22 262.5497804444444,22 H92.0 Z" fill="#257de0"/><text x="271.5497804444444" y="20.0" class="val">119%</text><text x="84" y="40.0" text-anchor="end">Phoenix</text><path d="M92.0,30 H259.3091247407407 Q263.3091247407407,30 263.3091247407407,34 V38 Q263.3091247407407,42 259.3091247407407,42 H92.0 Z" fill="#257de0"/><text x="268.3091247407407" y="40.0" class="val">116%</text><text x="84" y="60.0" text-anchor="end">Houston</text><path d="M92.0,50 H244.17823382096674 Q248.17823382096674,50 248.17823382096674,54 V58 Q248.17823382096674,62 244.17823382096674,62 H92.0 Z" fill="#257de0"/><text x="253.17823382096674" y="60.0" class="val">106%</text><text x="84" y="80.0" text-anchor="end">New York</text><path d="M92.0,70 H243.03926684444443 Q247.03926684444443,70 247.03926684444443,74 V78 Q247.03926684444443,82 243.03926684444443,82 H92.0 Z" fill="#257de0"/><text x="252.03926684444443" y="80.0" class="val">105%</text><text x="84" y="100.0" text-anchor="end">San Francisco</text><path d="M92.0,90 H237.03844576840547 Q241.03844576840547,90 241.03844576840547,94 V98 Q241.03844576840547,102 237.03844576840547,102 H92.0 Z" fill="#257de0"/><text x="246.03844576840547" y="100.0" class="val">101%</text><text x="84" y="120.0" text-anchor="end">Los Angeles</text><path d="M92.0,110 H232.35514737777777 Q236.35514737777777,110 236.35514737777777,114 V118 Q236.35514737777777,122 232.35514737777777,122 H92.0 Z" fill="#257de0"/><text x="241.35514737777777" y="120.0" class="val">98%</text><text x="84" y="140.0" text-anchor="end">Philadelphia</text><path d="M92.0,130 H220.5043605976836 Q224.5043605976836,130 224.5043605976836,134 V138 Q224.5043605976836,142 220.5043605976836,142 H92.0 Z" fill="#257de0"/><text x="229.5043605976836" y="140.0" class="val">90%</text><text x="84" y="160.0" text-anchor="end">Miami</text><path d="M92.0,150 H215.69261985185184 Q219.69261985185184,150 219.69261985185184,154 V158 Q219.69261985185184,162 215.69261985185184,162 H92.0 Z" fill="#257de0"/><text x="224.69261985185184" y="160.0" class="val">87%</text><text x="84" y="180.0" text-anchor="end">Charlotte</text><path d="M92.0,170 H214.38523306666667 Q218.38523306666667,170 218.38523306666667,174 V178 Q218.38523306666667,182 214.38523306666667,182 H92.0 Z" fill="#257de0"/><text x="223.38523306666667" y="180.0" class="val">86%</text><text x="84" y="200.0" text-anchor="end">Seattle</text><path d="M92.0,190 H214.1670103892685 Q218.1670103892685,190 218.1670103892685,194 V198 Q218.1670103892685,202 214.1670103892685,202 H92.0 Z" fill="#257de0"/><text x="223.1670103892685" y="200.0" class="val">86%</text><text x="84" y="220.0" text-anchor="end">Washington DC</text><path d="M92.0,210 H206.5960632888889 Q210.5960632888889,210 210.5960632888889,214 V218 Q210.5960632888889,222 206.5960632888889,222 H92.0 Z" fill="#257de0"/><text x="215.5960632888889" y="220.0" class="val">81%</text><text x="84" y="240.0" text-anchor="end">Boston</text><path d="M92.0,230 H197.0656122605364 Q201.0656122605364,230 201.0656122605364,234 V238 Q201.0656122605364,242 197.0656122605364,242 H92.0 Z" fill="#257de0"/><text x="206.0656122605364" y="240.0" class="val">74%</text></svg><figcaption><b>Figure 4.</b> Payout as % of prorated target. Dashed line: 100%.</figcaption></figure>
+  </div>
+  <div>
+    <h3>Payout distribution</h3>
+    <figure><svg viewBox="0 0 330 270" width="100%" role="img" aria-label="Payout distribution" xmlns="http://www.w3.org/2000/svg"><line x1="30" x2="326" y1="226.0" y2="226.0" stroke="#bbb"/><text x="24" y="230.0" text-anchor="end">0</text><line x1="30" x2="326" y1="182.52173913043478" y2="182.52173913043478" stroke="#e3e3e3"/><text x="24" y="186.52173913043478" text-anchor="end">5</text><line x1="30" x2="326" y1="139.04347826086956" y2="139.04347826086956" stroke="#e3e3e3"/><text x="24" y="143.04347826086956" text-anchor="end">10</text><line x1="30" x2="326" y1="95.56521739130433" y2="95.56521739130433" stroke="#e3e3e3"/><text x="24" y="99.56521739130433" text-anchor="end">15</text><line x1="30" x2="326" y1="52.08695652173912" y2="52.08695652173912" stroke="#e3e3e3"/><text x="24" y="56.08695652173912" text-anchor="end">20</text><path d="M33.0,226.0 V143.04347826086956 Q33.0,139.04347826086956 37.0,139.04347826086956 H60.0 Q64.0,139.04347826086956 64.0,143.04347826086956 V226.0 Z" fill="#257de0"/><text x="48.5" y="134.04347826086956" text-anchor="middle" class="val">10</text><text x="48.5" y="240" text-anchor="middle" class="sm">0–</text><text x="48.5" y="251" text-anchor="middle" class="sm">25%</text><path d="M70.0,226.0 V134.3478260869565 Q70.0,130.3478260869565 74.0,130.3478260869565 H97.0 Q101.0,130.3478260869565 101.0,134.3478260869565 V226.0 Z" fill="#257de0"/><text x="85.5" y="125.3478260869565" text-anchor="middle" class="val">11</text><text x="85.5" y="240" text-anchor="middle" class="sm">25–</text><text x="85.5" y="251" text-anchor="middle" class="sm">50%</text><path d="M107.0,226.0 V64.78260869565217 Q107.0,60.78260869565217 111.0,60.78260869565217 H134.0 Q138.0,60.78260869565217 138.0,64.78260869565217 V226.0 Z" fill="#257de0"/><text x="122.5" y="55.78260869565217" text-anchor="middle" class="val">19</text><text x="122.5" y="240" text-anchor="middle" class="sm">50–</text><text x="122.5" y="251" text-anchor="middle" class="sm">75%</text><path d="M144.0,226.0 V73.4782608695652 Q144.0,69.4782608695652 148.0,69.4782608695652 H171.0 Q175.0,69.4782608695652 175.0,73.4782608695652 V226.0 Z" fill="#257de0"/><text x="159.5" y="64.4782608695652" text-anchor="middle" class="val">18</text><text x="159.5" y="240" text-anchor="middle" class="sm">75–</text><text x="159.5" y="251" text-anchor="middle" class="sm">100%</text><path d="M181.0,226.0 V47.391304347826065 Q181.0,43.391304347826065 185.0,43.391304347826065 H208.0 Q212.0,43.391304347826065 212.0,47.391304347826065 V226.0 Z" fill="#257de0"/><text x="196.5" y="38.391304347826065" text-anchor="middle" class="val">21</text><text x="196.5" y="240" text-anchor="middle" class="sm">100–</text><text x="196.5" y="251" text-anchor="middle" class="sm">125%</text><path d="M218.0,226.0 V90.86956521739131 Q218.0,86.86956521739131 222.0,86.86956521739131 H245.0 Q249.0,86.86956521739131 249.0,90.86956521739131 V226.0 Z" fill="#257de0"/><text x="233.5" y="81.86956521739131" text-anchor="middle" class="val">16</text><text x="233.5" y="240" text-anchor="middle" class="sm">125–</text><text x="233.5" y="251" text-anchor="middle" class="sm">150%</text><path d="M255.0,226.0 V116.95652173913044 Q255.0,112.95652173913044 259.0,112.95652173913044 H282.0 Q286.0,112.95652173913044 286.0,116.95652173913044 V226.0 Z" fill="#257de0"/><text x="270.5" y="107.95652173913044" text-anchor="middle" class="val">13</text><text x="270.5" y="240" text-anchor="middle" class="sm">150–</text><text x="270.5" y="251" text-anchor="middle" class="sm">175%</text><path d="M292.0,226.0 V203.91304347826087 Q292.0,199.91304347826087 296.0,199.91304347826087 H319.0 Q323.0,199.91304347826087 323.0,203.91304347826087 V226.0 Z" fill="#257de0"/><text x="307.5" y="194.91304347826087" text-anchor="middle" class="val">3</text><text x="307.5" y="240" text-anchor="middle" class="sm">175–</text><text x="307.5" y="251" text-anchor="middle" class="sm">200%</text><text x="178.0" y="264" text-anchor="middle" class="ax">Payout as % of target (reps per band)</text></svg><figcaption><b>Figure 5.</b> 111 reps with a full, single-territory quarter. Median 95% of target; 53 reps at or above 100%, 0 at the cap.</figcaption></figure>
+  </div>
+</div>
+<h3>Attainment by component</h3>
+<table class="compact"><thead><tr><th class="">Component</th><th class="n">National goal</th><th class="n">Actual</th><th class="n">Attainment</th><th class="n">Territories ≥ 100%</th><th class="n">Below 85%</th></tr></thead><tbody><tr><td>Lunaris LA NBRx</td><td class="n">9,353</td><td class="n">9,097</td><td class="n">97%</td><td class="n">48%</td><td class="n">32%</td></tr><tr><td>Orvexa NBRx</td><td class="n">12,704</td><td class="n">12,815</td><td class="n">101%</td><td class="n">46%</td><td class="n">22%</td></tr><tr><td>Orvexa TRx</td><td class="n">82,209</td><td class="n">82,168</td><td class="n">100%</td><td class="n">53%</td><td class="n">2%</td></tr></tbody></table>
+<h3>Eligibility exceptions</h3>
+<p>3 reps are on the file at $0, each for a plan rule rather than performance. Four reps on leave
+were prorated under rule R3, and one rep who transferred mid-quarter was paid on two territory segments under R4.</p>
+<table class="compact"><thead><tr><th class="">Rep</th><th class="">Name</th><th class="">Territory</th><th class="">HR date</th><th class="">Reason</th></tr></thead><tbody><tr><td>E10065</td><td>Xavier Ramirez</td><td>Miami 04</td><td>Terminated Aug 7</td><td>Not employed at quarter end</td></tr><tr><td>E10070</td><td>Carlos Abbott</td><td>Miami 08</td><td>Hired Sep 14</td><td>Fewer than 30 days in territory</td></tr><tr><td>E10115</td><td>Nadia Sanchez</td><td>Phoenix 02</td><td>Terminated Sep 11</td><td>Not employed at quarter end</td></tr></tbody></table>
+</section><section id="scorecard" class=""><h2><span class="no">9</span>Weekly field scorecard</h2>
+<p>The weekly scorecard runs on the same tables as the payout file, so what a rep sees mid-quarter is calculated
+exactly the way they will be paid. For each territory and week it shows quarter-to-date actuals against
+quarter-to-date goal (<b>pacing</b>), the remaining volume to goal, the projected payout if the current pace holds,
+and the rep's rank in the district and nationally.</p>
+<h3>Example: Atlanta 03 (Isaac Turner)</h3>
+<figure><div class="legend"><span><span class="sw ln" style="border-color:#257de0"></span>Lunaris LA NBRx</span><span><span class="sw ln" style="border-color:#f47230"></span>Orvexa NBRx</span><span><span class="sw ln" style="border-color:#00b894"></span>Orvexa TRx</span></div><svg viewBox="0 0 640 205" width="100%" role="img" aria-label="Weekly pacing vs goal" xmlns="http://www.w3.org/2000/svg"><line x1="46" x2="520" y1="171.0" y2="171.0" stroke="#e3e3e3"/><text x="40" y="175.0" text-anchor="end">40%</text><line x1="46" x2="520" y1="138.8" y2="138.8" stroke="#e3e3e3"/><text x="40" y="142.8" text-anchor="end">60%</text><line x1="46" x2="520" y1="106.59999999999998" y2="106.59999999999998" stroke="#e3e3e3"/><text x="40" y="110.59999999999998" text-anchor="end">80%</text><line x1="46" x2="520" y1="74.39999999999999" y2="74.39999999999999" stroke="#e3e3e3"/><text x="40" y="78.39999999999999" text-anchor="end">100%</text><line x1="46" x2="520" y1="42.199999999999996" y2="42.199999999999996" stroke="#e3e3e3"/><text x="40" y="46.199999999999996" text-anchor="end">120%</text><line x1="46" x2="520" y1="10.0" y2="10.0" stroke="#e3e3e3"/><text x="40" y="14.0" text-anchor="end">140%</text><line x1="46" x2="520" y1="74.39999999999999" y2="74.39999999999999" stroke="#191919" stroke-dasharray="4 3"/><line x1="46" x2="520" y1="98.55000000000001" y2="98.55000000000001" stroke="#9aa5ab" stroke-dasharray="2 3"/><text x="516" y="110.55000000000001" text-anchor="end" class="sm">85% threshold</text><text x="46.0" y="186" text-anchor="middle">1</text><text x="85.5" y="186" text-anchor="middle">2</text><text x="125.0" y="186" text-anchor="middle">3</text><text x="164.5" y="186" text-anchor="middle">4</text><text x="204.0" y="186" text-anchor="middle">5</text><text x="243.5" y="186" text-anchor="middle">6</text><text x="283.0" y="186" text-anchor="middle">7</text><text x="322.5" y="186" text-anchor="middle">8</text><text x="362.0" y="186" text-anchor="middle">9</text><text x="401.5" y="186" text-anchor="middle">10</text><text x="441.0" y="186" text-anchor="middle">11</text><text x="480.5" y="186" text-anchor="middle">12</text><text x="520.0" y="186" text-anchor="middle">13</text><text x="283.0" y="201" text-anchor="middle" class="ax">Week of quarter</text><polyline points="46.0,48.52499999999997 85.5,11.14999999999996 125.0,10.0 164.5,10.0 204.0,10.0 243.5,36.06666666666665 283.0,32.507142857142824 322.5,39.181249999999984 362.0,56.830555555555534 401.5,48.525000000000006 441.0,51.92272727272727 480.5,54.75416666666665 520.0,60.025" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/><circle cx="520.0" cy="60.025" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><polyline points="46.0,139.17011494252876 85.5,115.11264367816092 125.0,91.05517241379309 164.5,103.08390804597703 204.0,86.24367816091953 243.5,79.02643678160918 283.0,66.99770114942528 322.5,57.97614942528734 362.0,64.32464878671774 401.5,66.99770114942528 441.0,64.81065830721002 480.5,52.964176245210695 520.0,59.595402298850544" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/><circle cx="520.0" cy="59.595402298850544" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/><polyline points="46.0,90.93367003367003 85.5,73.3158249158249 125.0,66.26868686868684 164.5,82.12474747474747 204.0,76.13468013468012 243.5,72.14130190796854 283.0,69.7922558922559 322.5,66.26868686868687 362.0,67.05170220725775 401.5,65.21161616161615 441.0,66.26868686868687 480.5,66.855948372615 520.0,67.35286195286196" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/><circle cx="520.0" cy="67.35286195286196" r="4" fill="#00b894" stroke="#fff" stroke-width="2"/><text x="528" y="63.595402298850544" class="lbl">Orvexa NBRx 109%</text><text x="528" y="76.59540229885054" class="lbl">Lunaris LA NBRx 109%</text><text x="528" y="89.59540229885054" class="lbl">Orvexa TRx 104%</text></svg><figcaption><b>Figure 6.</b> Quarter-to-date pacing against goal by component, weeks 1–13. Dashed line: on pace for 100%.</figcaption></figure>
+<table class="compact"><thead><tr><th>View</th><th class="n">Composite pacing</th><th class="n">Projected payout</th>
+<th class="n">District rank</th><th class="n">National rank</th></tr></thead><tbody>
+<tr><td>Week 6 (mid-quarter)</td><td class="n">109%</td><td class="n">$12,253</td><td class="n">4</td><td class="n">35</td></tr>
+<tr><td>Week 13 (quarter end)</td><td class="n">108%</td><td class="n">$11,838</td><td class="n">6</td><td class="n">33</td></tr>
+<tr class="total"><td>Released payout</td><td></td><td class="n">$11,838.27</td><td></td><td></td></tr>
+</tbody></table>
+<p>Orvexa NBRx started the quarter well below the 85% threshold, which on its own would have paid nothing on that
+component; the weekly view showed it while there was time to act. The week-13 projection equals the released payout,
+because both come from the same curve.</p>
+<figure><div class="crop"><img src="../deck/assets/dash_field.png" alt="Field scorecard tab of the dashboard"></div>
+<figcaption><b>Figure 7.</b> The field scorecard tab of the offline dashboard: pick a territory and a week to see the
+rep's view at that point in the quarter (top of the tab shown; the tab also has the pacing chart and district leaderboard).</figcaption></figure>
+</section><section id="whatif" class=""><h2><span class="no">10</span>Plan design what-if</h2>
+<p>Because the curve and weights are parameters, the quarter can be re-priced under any plan in a second. Each scenario
+below recalculates all 111 full-quarter reps from the same attainment. <b>Growth ρ</b> is the Spearman rank
+correlation between a rep's payout and their territory's new-patient growth: the closer to 1, the more the plan pays
+for the behavior it is meant to reward.</p>
+<figure><div class="legend"><span><span class="sw" style="background:#9aa5ab"></span>Plan A: legacy TRx-weighted (60/20/20)</span><span><span class="sw" style="background:#257de0"></span>Plan B: NBRx-weighted (25/35/40), the released plan</span></div><svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Average payout by growth quartile, Plan A vs Plan B" xmlns="http://www.w3.org/2000/svg"><line x1="46" x2="630" y1="190.0" y2="190.0" stroke="#bbb"/><text x="40" y="194.0" text-anchor="end">0%</text><line x1="46" x2="630" y1="137.87878787878788" y2="137.87878787878788" stroke="#e3e3e3"/><text x="40" y="141.87878787878788" text-anchor="end">50%</text><line x1="46" x2="630" y1="85.75757575757575" y2="85.75757575757575" stroke="#e3e3e3"/><text x="40" y="89.75757575757575" text-anchor="end">100%</text><line x1="46" x2="630" y1="33.636363636363626" y2="33.636363636363626" stroke="#e3e3e3"/><text x="40" y="37.636363636363626" text-anchor="end">150%</text><path d="M84.33333333333331,190.0 V53.71054545454544 Q84.33333333333331,49.71054545454544 88.33333333333331,49.71054545454544 H138.33333333333331 Q142.33333333333331,49.71054545454544 142.33333333333331,53.71054545454544 V190.0 Z" fill="#9aa5ab"/><text x="113.33333333333331" y="44.71054545454544" text-anchor="middle" class="val">135%</text><path d="M144.33333333333331,190.0 V34.96775757575757 Q144.33333333333331,30.967757575757567 148.33333333333331,30.967757575757567 H198.33333333333331 Q202.33333333333331,30.967757575757567 202.33333333333331,34.96775757575757 V190.0 Z" fill="#257de0"/><text x="173.33333333333331" y="25.967757575757567" text-anchor="middle" class="val">153%</text><text x="143.33333333333331" y="206" text-anchor="middle">Top-quartile growers</text><path d="M279.0,190.0 V92.56169696969695 Q279.0,88.56169696969695 283.0,88.56169696969695 H333.0 Q337.0,88.56169696969695 337.0,92.56169696969695 V190.0 Z" fill="#9aa5ab"/><text x="308.0" y="83.56169696969695" text-anchor="middle" class="val">97%</text><path d="M339.0,190.0 V94.25042424242423 Q339.0,90.25042424242423 343.0,90.25042424242423 H393.0 Q397.0,90.25042424242423 397.0,94.25042424242423 V190.0 Z" fill="#257de0"/><text x="368.0" y="85.25042424242423" text-anchor="middle" class="val">96%</text><text x="338.0" y="206" text-anchor="middle">All full-quarter reps</text><path d="M473.66666666666663,190.0 V130.02642424242424 Q473.66666666666663,126.02642424242423 477.66666666666663,126.02642424242423 H527.6666666666666 Q531.6666666666666,126.02642424242423 531.6666666666666,130.02642424242424 V190.0 Z" fill="#9aa5ab"/><text x="502.66666666666663" y="121.02642424242423" text-anchor="middle" class="val">61%</text><path d="M533.6666666666666,190.0 V152.8659393939394 Q533.6666666666666,148.8659393939394 537.6666666666666,148.8659393939394 H587.6666666666666 Q591.6666666666666,148.8659393939394 591.6666666666666,152.8659393939394 V190.0 Z" fill="#257de0"/><text x="562.6666666666666" y="143.8659393939394" text-anchor="middle" class="val">39%</text><text x="532.6666666666666" y="206" text-anchor="middle">Bottom-quartile growers</text></svg><figcaption><b>Figure 8.</b> Average payout as % of target, by territory new-patient growth quartile.</figcaption></figure>
+<table class="compact"><thead><tr><th class="">Scenario</th><th class="n">Cost</th><th class="n">vs released</th><th class="n">Growth ρ</th><th class="n">Top quartile</th><th class="n">Bottom quartile</th><th class="n">Reps at $0</th></tr></thead><tbody><tr><td>Plan A: legacy TRx-weighted (60/20/20)</td><td class="n">$1,011,111</td><td class="n">$16,759</td><td class='n'>0.84</td><td class="n">135%</td><td class="n">61%</td><td class="n">0</td></tr><tr><td>Plan B: proposed NBRx-weighted (25/35/40)</td><td class="n">$994,352</td><td class="n">$0</td><td class='n'>0.92</td><td class="n">153%</td><td class="n">39%</td><td class="n">0</td></tr><tr><td>Plan B, threshold 90%</td><td class="n">$925,052</td><td class="n">-$69,300</td><td class='n'>0.91</td><td class="n">151%</td><td class="n">29%</td><td class="n">6</td></tr><tr><td>Plan B, threshold 80%</td><td class="n">$1,062,954</td><td class="n">$68,602</td><td class='n'>0.94</td><td class="n">153%</td><td class="n">53%</td><td class="n">0</td></tr><tr><td>Plan B, cap 150%</td><td class="n">$872,149</td><td class="n">-$122,203</td><td class='n'>0.92</td><td class="n">125%</td><td class="n">38%</td><td class="n">0</td></tr><tr><td>Plan B, cap 250% at 137.5%</td><td class="n">$1,018,451</td><td class="n">$24,099</td><td class='n'>0.93</td><td class="n">161%</td><td class="n">39%</td><td class="n">0</td></tr></tbody></table>
+<h3>Reading the scenarios</h3>
+<ul>
+  <li><b>Plan B over Plan A.</b> Plan B costs $16,759 less
+    (1.7%) and lifts growth ρ from 0.84
+    to 0.92. It moves money toward reps whose territories are growing. The trade-off is a wider
+    spread of payouts, which needs a clear explanation to the field (the rep explainer does this).</li>
+  <li><b>Keep the 85% threshold.</b> Raising it to 90% saves $69,300 but
+    drops 6 reps to $0 and lowers growth ρ; lowering it to 80% costs
+    $68,602 more.</li>
+  <li><b>Keep the 200% cap.</b> A 150% cap saves $122,203 almost entirely
+    from top growers (their average falls to 125%), which weakens the incentive the
+    plan exists for. A 250% cap adds $24,099 for little gain in alignment.</li>
+</ul>
+</section><section id="recs" class=""><h2><span class="no">11</span>Recommendations and next steps</h2>
+<h3>Process</h3>
+<table><thead><tr><th style="width:32%">Recommendation</th><th>Why</th></tr></thead><tbody>
+<tr><td><b>Run input checks on every weekly load</b></td><td>The duplicate week and the unaligned ZIPs also distort the weekly
+scorecard. Catching them in the week they arrive keeps reps' mid-quarter view right, not just the payout.</td></tr>
+<tr><td><b>Ask the data vendor for a file manifest</b></td><td>Row counts and a file ID per delivery make a re-sent file
+detectable on arrival (QC01, QC02) instead of by inference.</td></tr>
+<tr><td><b>Source eligibility from HR, not the roster</b></td><td>The roster still showed a rep as Active weeks after the HR termination date and
+would have paid $9,960 to an ineligible rep.</td></tr>
+<tr><td><b>Refresh the alignment monthly from the prescriber master</b></td><td>New ZIPs appear when prescribers move
+practices; an unaligned ZIP silently removes credit from a rep.</td></tr>
+<tr><td><b>Tie goals out before they are published</b></td><td>A goal that does not tie to the national control total is
+cheapest to fix before reps see it.</td></tr>
+<tr><td><b>Require two independent calculations to release</b></td><td>The shadow calculation costs seconds per run and gives
+Finance and audit evidence rather than assurance.</td></tr>
+</tbody></table>
+<h3>Plan design</h3>
+<ul>
+  <li>Keep Plan B (NBRx-weighted 25/35/40) with the 85% threshold and the 200% cap at 125% attainment.</li>
+  <li>Monitor the payout spread each quarter; if bottom-quartile payouts stay low for reasons outside the rep's
+    control (for example a large account loss), handle it through goal relief, not by flattening the curve.</li>
+</ul>
+<h3>Next steps</h3>
+<ol>
+  <li>Rebuild the dashboard in Tableau Public from the extracts (build guide included) and publish the link.</li>
+  <li>Add district and regional manager roll-up plans on top of the rep payouts.</li>
+  <li>Add a field inquiry tracker: each sales-credit question logged, resolved and, if approved, fed into the
+    corrections log for the next run.</li>
+  <li>Backtest the goal-setting method (70/30 history vs potential) across several quarters for fairness by territory size.</li>
+</ol>
+</section><section id="limits" class="flow"><h2><span class="no">12</span>Limitations</h2>
+<ul>
+  <li><b>Synthetic data.</b> Volumes, growth and errors are generated, not observed. The point is the process (catch,
+    correct, reconcile, explain), not the specific figures.</li>
+  <li><b>One quarter.</b> Real plans carry quarter-over-quarter items this model leaves out: true-ups, clawbacks,
+    mid-quarter goal changes, and draws or guarantees for new hires.</li>
+  <li><b>Simplified crediting.</b> Each prescriber maps to one ZIP and one territory. Real alignments include split
+    credit, account-based crediting and exclusions such as institutional or 340B volume.</li>
+  <li><b>Rep plan only.</b> Manager and specialty-team plans, SPIFs and contests are not modeled.</li>
+  <li><b>Excel check.</b> The workbook's formulas are evaluated by a Python formula engine in the test suite; the
+    workbook has not been recalculated inside Microsoft Excel itself as part of the automated tests.</li>
+</ul>
+</section><section id="appA" class=""><h2>Appendix A: Deliverables and how to run</h2>
+<table><thead><tr><th>Deliverable</th><th>File</th><th>For</th></tr></thead><tbody><tr><td><b>Quarterly payout file</b></td><td><code>output/payout_file_2026Q3.csv</code></td><td>Payroll</td></tr><tr><td><b>QC &amp; release report</b></td><td><code>output/qc_report_2026Q3.md</code></td><td>IC lead sign-off</td></tr><tr><td><b>Excel reconciliation workbook</b></td><td><code>output/IC_Reconciliation_2026Q3.xlsx</code></td><td>Finance, audit</td></tr><tr><td><b>Weekly field scorecard</b></td><td><code>output/weekly_scorecard_2026Q3.csv</code></td><td>Reps and managers</td></tr><tr><td><b>Interactive dashboard (offline, one file)</b></td><td><code>dashboard/index.html</code></td><td>Everyone</td></tr><tr><td><b>Tableau extracts + build guide</b></td><td><code>output/tableau/, docs/tableau_build_guide.md</code></td><td>BI rebuild</td></tr><tr><td><b>IC plan document</b></td><td><code>docs/ic_plan_document.md</code></td><td>The spec the engine implements</td></tr><tr><td><b>Rep-facing explainer</b></td><td><code>docs/rep_explainer.pdf</code></td><td>&quot;How your bonus is calculated&quot;</td></tr><tr><td><b>Interview deck with speaker notes</b></td><td><code>deck/IC_Engine_Interview_Deck.pptx</code></td><td>Presentation</td></tr><tr><td><b>This report</b></td><td><code>docs/IC_Engine_Project_Report.pdf</code></td><td>Written record of the project</td></tr></tbody></table>
+<h3>How to run</h3>
+<pre>make setup     # virtualenv + Python dependencies (and npm for the deck)
+make data      # regenerate the synthetic feeds (same seed, same numbers)
+make run       # one IC cycle: QC, payouts, reconciliation, Excel, dashboard
+make test      # automated tests, including Excel formula reconciliation
+make report    # rebuild this report (needs Google Chrome)</pre>
+<h3>Repository map</h3>
+<pre>config/plan_q3_2026.json     plan parameters: weights, curve, eligibility, QC tolerances
+data/raw/                    synthetic feeds (generated)
+data/corrections/            approved adjustments log
+src/icengine/sql/            01 staging · 02 eligibility · 03 payout · 04 scorecard · qc_checks
+src/icengine/qc.py           check catalog, status rules, release decision
+src/icengine/shadow_calc.py  independent pandas recalculation
+src/icengine/whatif.py       plan re-pricing scenarios
+src/icengine/pipeline.py     orchestration and outputs
+tests/test_engine.py         rules, planted-error detection, reconciliation</pre>
+</section><section id="appB" class=""><h2>Appendix B: QC check catalog and terms</h2><table class="compact"><thead><tr><th class="">Check</th><th class="">What it tests</th><th class="">Area</th><th class="">Severity</th><th class="">Resolution when it fires</th></tr></thead><tbody><tr><td>QC01</td><td>Duplicate Rx records</td><td>Sales feed</td><td>Blocker</td><td>Auto-dedupe on prescriber / product / week; notify data vendor of the re-sent file.</td></tr><tr><td>QC02</td><td>Weekly feed volume vs trailing average</td><td>Sales feed</td><td>Blocker</td><td>Investigate the week; a spike usually means a re-sent file, a drop means a missing one.</td></tr><tr><td>QC03</td><td>Negative weekly Rx (reversals)</td><td>Sales feed</td><td>Warning</td><td>Reviewed: valid pharmacy reversals, kept in the net count.</td></tr><tr><td>QC04</td><td>Prescriber ZIP not in alignment</td><td>Alignment</td><td>Blocker</td><td>Alignment analyst adds the new ZIPs to the correct territory (approved adjustment).</td></tr><tr><td>QC05</td><td>Roster territory not in territory master</td><td>Roster &amp; HR</td><td>Blocker</td><td>Roster analyst corrects the territory ID (approved adjustment).</td></tr><tr><td>QC06</td><td>Overlapping territory assignments</td><td>Roster &amp; HR</td><td>Blocker</td><td>Close the open assignment at the HR termination date.</td></tr><tr><td>QC07</td><td>Roster status vs HR termination date</td><td>Roster &amp; HR</td><td>Blocker</td><td>Eligibility follows the HR termination date, not the roster status field.</td></tr><tr><td>QC08</td><td>Leave of absence in quarter</td><td>Roster &amp; HR</td><td>Info</td><td>Prorate payout by days on leave (plan rule R3).</td></tr><tr><td>QC09</td><td>Vacant territory days</td><td>Roster &amp; HR</td><td>Info</td><td>Sales still count toward the territory; nobody is paid for vacant days.</td></tr><tr><td>QC10</td><td>Territory goals vs national control total</td><td>Goals</td><td>Blocker</td><td>Trace the gap to the territory goal that does not tie out; reload the corrected goal.</td></tr><tr><td>QC11</td><td>Missing or non-positive goals</td><td>Goals</td><td>Blocker</td><td>Request the missing goal from the goal-setting team before calculating.</td></tr><tr><td>QC12</td><td>Attainment outliers (&gt;200% or &lt;50%)</td><td>Payout</td><td>Warning</td><td>Confirm goal and sales credit before releasing; outliers are usually data, not performance.</td></tr><tr><td>QC13</td><td>Component payout within 0% .. cap</td><td>Payout</td><td>Blocker</td><td>Fix the curve configuration; nothing above cap may be paid.</td></tr><tr><td>QC14</td><td>Total payout vs budget (+/-15%)</td><td>Payout</td><td>Warning</td><td>Explain the variance to Finance before release.</td></tr><tr><td>QC15</td><td>Eligibility integrity</td><td>Payout</td><td>Blocker</td><td>No payout to ineligible reps; every eligible rep maps to a valid territory.</td></tr><tr><td>QC16</td><td>Shadow calculation (independent Python recompute)</td><td>Payout</td><td>Blocker</td><td>Two independent calculations must agree to the cent for every rep.</td></tr></tbody></table><h3>Terms used in this report</h3><table class='compact'><tbody><tr><td><b>TRx</b></td><td>Total prescriptions, new and refills.</td></tr><tr><td><b>NBRx</b></td><td>New-to-brand prescriptions: a patient new to the brand, including switches.</td></tr><tr><td><b>Attainment</b></td><td>Quarter actual ÷ quarter goal for one component.</td></tr><tr><td><b>Pacing</b></td><td>Quarter-to-date actual ÷ quarter-to-date goal, used mid-quarter.</td></tr><tr><td><b>Proration</b></td><td>Paid days ÷ 92; reduces payout for leave or partial quarters.</td></tr><tr><td><b>Segment</b></td><td>One rep in one territory for a stretch of the quarter; a transfer creates two.</td></tr><tr><td><b>Shadow calculation</b></td><td>An independent recomputation used only to verify the system of record.</td></tr></tbody></table></section></body></html>

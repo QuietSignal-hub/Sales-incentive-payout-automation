@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+formulas>=1.2   # evaluates the Excel workbook's formulas in tests (no Excel or LibreOffice needed)
+pypdf           # page numbers in the project report contents (make report)

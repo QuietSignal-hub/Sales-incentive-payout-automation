@@ -1,0 +1,18 @@
+fix,label,emp_id,rep_name,before_usd,after_usd,delta_usd
+F1,Remove re-sent New York week,E10012,Xavier Morales,8920.91,7384.72,-1536.19
+F1,Remove re-sent New York week,E10013,Samantha Hughes,16832.22,15464.74,-1367.48
+F1,Remove re-sent New York week,E10014,Whitney Chen,10210.53,8590.91,-1619.62
+F1,Remove re-sent New York week,E10015,Sofia Carter,17018.98,16257.59,-761.39
+F1,Remove re-sent New York week,E10016,Daniel Zhang,6350.89,3491.47,-2859.42
+F1,Remove re-sent New York week,E10017,Aaliyah Kim,7933.31,6279.6,-1653.71
+F1,Remove re-sent New York week,E10018,Valerie Turner,16389.13,14846.52,-1542.61
+F1,Remove re-sent New York week,E10019,Sofia Okafor,11912.07,9615.03,-2297.04
+F1,Remove re-sent New York week,E10020,Isaac Wright,7466.69,5273.49,-2193.2
+F2,Credit prescribers on new ZIPs,E10054,Elena Quinn,0.0,6548.53,6548.53
+F2,Credit prescribers on new ZIPs,E10108,Daniel Thompson,4684.92,12822.86,8137.94
+F3,Fix mis-keyed roster territory,E10011,Deepa Hughes,0.0,7588.96,7588.96
+F4,Apply HR termination dates,E10115,Nadia Sanchez,9960.29,0.0,-9960.29
+F5,Prorate leaves of absence,E10004,Whitney Quinn,4923.55,3799.7,-1123.85
+F5,Prorate leaves of absence,E10050,Sean Nguyen,12953.79,5068.87,-7884.92
+F5,Prorate leaves of absence,E10078,Daniel Rivera,15245.72,9445.72,-5800.0
+F6,Correct decimal-shifted goal,E10088,Priya Mitchell,8723.13,7763.13,-960.0

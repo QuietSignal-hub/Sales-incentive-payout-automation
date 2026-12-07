@@ -1,0 +1,10 @@
+[project]
+name = "field-force-ic-engine"
+version = "1.0.0"
+description = "Quarterly incentive compensation engine with QC gate, reconciliation and field scorecard (synthetic pharma data)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: evaluates the Excel workbook's formulas (~10s)"]
+filterwarnings = ["ignore::DeprecationWarning"]

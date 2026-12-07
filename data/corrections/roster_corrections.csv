@@ -1,0 +1,2 @@
+emp_id,original_territory_id,corrected_territory_id,reason,approved_by,approved_on
+E10011,T-NE2-11,T-NE2-01,Territory ID keyed incorrectly in roster upload,Sales Ops - Roster Analyst,2026-10-05

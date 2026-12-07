@@ -1,0 +1,121 @@
+territory_id,territory_name,district_id,district_name,region_id,region_name
+T-NE1-01,Boston 01,NE1,Boston,NE,Northeast
+T-NE1-02,Boston 02,NE1,Boston,NE,Northeast
+T-NE1-03,Boston 03,NE1,Boston,NE,Northeast
+T-NE1-04,Boston 04,NE1,Boston,NE,Northeast
+T-NE1-05,Boston 05,NE1,Boston,NE,Northeast
+T-NE1-06,Boston 06,NE1,Boston,NE,Northeast
+T-NE1-07,Boston 07,NE1,Boston,NE,Northeast
+T-NE1-08,Boston 08,NE1,Boston,NE,Northeast
+T-NE1-09,Boston 09,NE1,Boston,NE,Northeast
+T-NE1-10,Boston 10,NE1,Boston,NE,Northeast
+T-NE2-01,New York 01,NE2,New York,NE,Northeast
+T-NE2-02,New York 02,NE2,New York,NE,Northeast
+T-NE2-03,New York 03,NE2,New York,NE,Northeast
+T-NE2-04,New York 04,NE2,New York,NE,Northeast
+T-NE2-05,New York 05,NE2,New York,NE,Northeast
+T-NE2-06,New York 06,NE2,New York,NE,Northeast
+T-NE2-07,New York 07,NE2,New York,NE,Northeast
+T-NE2-08,New York 08,NE2,New York,NE,Northeast
+T-NE2-09,New York 09,NE2,New York,NE,Northeast
+T-NE2-10,New York 10,NE2,New York,NE,Northeast
+T-NE3-01,Philadelphia 01,NE3,Philadelphia,NE,Northeast
+T-NE3-02,Philadelphia 02,NE3,Philadelphia,NE,Northeast
+T-NE3-03,Philadelphia 03,NE3,Philadelphia,NE,Northeast
+T-NE3-04,Philadelphia 04,NE3,Philadelphia,NE,Northeast
+T-NE3-05,Philadelphia 05,NE3,Philadelphia,NE,Northeast
+T-NE3-06,Philadelphia 06,NE3,Philadelphia,NE,Northeast
+T-NE3-07,Philadelphia 07,NE3,Philadelphia,NE,Northeast
+T-NE3-08,Philadelphia 08,NE3,Philadelphia,NE,Northeast
+T-NE3-09,Philadelphia 09,NE3,Philadelphia,NE,Northeast
+T-NE3-10,Philadelphia 10,NE3,Philadelphia,NE,Northeast
+T-NE4-01,Washington DC 01,NE4,Washington DC,NE,Northeast
+T-NE4-02,Washington DC 02,NE4,Washington DC,NE,Northeast
+T-NE4-03,Washington DC 03,NE4,Washington DC,NE,Northeast
+T-NE4-04,Washington DC 04,NE4,Washington DC,NE,Northeast
+T-NE4-05,Washington DC 05,NE4,Washington DC,NE,Northeast
+T-NE4-06,Washington DC 06,NE4,Washington DC,NE,Northeast
+T-NE4-07,Washington DC 07,NE4,Washington DC,NE,Northeast
+T-NE4-08,Washington DC 08,NE4,Washington DC,NE,Northeast
+T-NE4-09,Washington DC 09,NE4,Washington DC,NE,Northeast
+T-NE4-10,Washington DC 10,NE4,Washington DC,NE,Northeast
+T-SE1-01,Atlanta 01,SE1,Atlanta,SE,Southeast
+T-SE1-02,Atlanta 02,SE1,Atlanta,SE,Southeast
+T-SE1-03,Atlanta 03,SE1,Atlanta,SE,Southeast
+T-SE1-04,Atlanta 04,SE1,Atlanta,SE,Southeast
+T-SE1-05,Atlanta 05,SE1,Atlanta,SE,Southeast
+T-SE1-06,Atlanta 06,SE1,Atlanta,SE,Southeast
+T-SE1-07,Atlanta 07,SE1,Atlanta,SE,Southeast
+T-SE1-08,Atlanta 08,SE1,Atlanta,SE,Southeast
+T-SE1-09,Atlanta 09,SE1,Atlanta,SE,Southeast
+T-SE1-10,Atlanta 10,SE1,Atlanta,SE,Southeast
+T-SE2-01,Charlotte 01,SE2,Charlotte,SE,Southeast
+T-SE2-02,Charlotte 02,SE2,Charlotte,SE,Southeast
+T-SE2-03,Charlotte 03,SE2,Charlotte,SE,Southeast
+T-SE2-04,Charlotte 04,SE2,Charlotte,SE,Southeast
+T-SE2-05,Charlotte 05,SE2,Charlotte,SE,Southeast
+T-SE2-06,Charlotte 06,SE2,Charlotte,SE,Southeast
+T-SE2-07,Charlotte 07,SE2,Charlotte,SE,Southeast
+T-SE2-08,Charlotte 08,SE2,Charlotte,SE,Southeast
+T-SE2-09,Charlotte 09,SE2,Charlotte,SE,Southeast
+T-SE2-10,Charlotte 10,SE2,Charlotte,SE,Southeast
+T-SE3-01,Miami 01,SE3,Miami,SE,Southeast
+T-SE3-02,Miami 02,SE3,Miami,SE,Southeast
+T-SE3-03,Miami 03,SE3,Miami,SE,Southeast
+T-SE3-04,Miami 04,SE3,Miami,SE,Southeast
+T-SE3-05,Miami 05,SE3,Miami,SE,Southeast
+T-SE3-06,Miami 06,SE3,Miami,SE,Southeast
+T-SE3-07,Miami 07,SE3,Miami,SE,Southeast
+T-SE3-08,Miami 08,SE3,Miami,SE,Southeast
+T-SE3-09,Miami 09,SE3,Miami,SE,Southeast
+T-SE3-10,Miami 10,SE3,Miami,SE,Southeast
+T-SE4-01,Houston 01,SE4,Houston,SE,Southeast
+T-SE4-02,Houston 02,SE4,Houston,SE,Southeast
+T-SE4-03,Houston 03,SE4,Houston,SE,Southeast
+T-SE4-04,Houston 04,SE4,Houston,SE,Southeast
+T-SE4-05,Houston 05,SE4,Houston,SE,Southeast
+T-SE4-06,Houston 06,SE4,Houston,SE,Southeast
+T-SE4-07,Houston 07,SE4,Houston,SE,Southeast
+T-SE4-08,Houston 08,SE4,Houston,SE,Southeast
+T-SE4-09,Houston 09,SE4,Houston,SE,Southeast
+T-SE4-10,Houston 10,SE4,Houston,SE,Southeast
+T-WE1-01,Los Angeles 01,WE1,Los Angeles,WE,West
+T-WE1-02,Los Angeles 02,WE1,Los Angeles,WE,West
+T-WE1-03,Los Angeles 03,WE1,Los Angeles,WE,West
+T-WE1-04,Los Angeles 04,WE1,Los Angeles,WE,West
+T-WE1-05,Los Angeles 05,WE1,Los Angeles,WE,West
+T-WE1-06,Los Angeles 06,WE1,Los Angeles,WE,West
+T-WE1-07,Los Angeles 07,WE1,Los Angeles,WE,West
+T-WE1-08,Los Angeles 08,WE1,Los Angeles,WE,West
+T-WE1-09,Los Angeles 09,WE1,Los Angeles,WE,West
+T-WE1-10,Los Angeles 10,WE1,Los Angeles,WE,West
+T-WE2-01,San Francisco 01,WE2,San Francisco,WE,West
+T-WE2-02,San Francisco 02,WE2,San Francisco,WE,West
+T-WE2-03,San Francisco 03,WE2,San Francisco,WE,West
+T-WE2-04,San Francisco 04,WE2,San Francisco,WE,West
+T-WE2-05,San Francisco 05,WE2,San Francisco,WE,West
+T-WE2-06,San Francisco 06,WE2,San Francisco,WE,West
+T-WE2-07,San Francisco 07,WE2,San Francisco,WE,West
+T-WE2-08,San Francisco 08,WE2,San Francisco,WE,West
+T-WE2-09,San Francisco 09,WE2,San Francisco,WE,West
+T-WE2-10,San Francisco 10,WE2,San Francisco,WE,West
+T-WE3-01,Seattle 01,WE3,Seattle,WE,West
+T-WE3-02,Seattle 02,WE3,Seattle,WE,West
+T-WE3-03,Seattle 03,WE3,Seattle,WE,West
+T-WE3-04,Seattle 04,WE3,Seattle,WE,West
+T-WE3-05,Seattle 05,WE3,Seattle,WE,West
+T-WE3-06,Seattle 06,WE3,Seattle,WE,West
+T-WE3-07,Seattle 07,WE3,Seattle,WE,West
+T-WE3-08,Seattle 08,WE3,Seattle,WE,West
+T-WE3-09,Seattle 09,WE3,Seattle,WE,West
+T-WE3-10,Seattle 10,WE3,Seattle,WE,West
+T-WE4-01,Phoenix 01,WE4,Phoenix,WE,West
+T-WE4-02,Phoenix 02,WE4,Phoenix,WE,West
+T-WE4-03,Phoenix 03,WE4,Phoenix,WE,West
+T-WE4-04,Phoenix 04,WE4,Phoenix,WE,West
+T-WE4-05,Phoenix 05,WE4,Phoenix,WE,West
+T-WE4-06,Phoenix 06,WE4,Phoenix,WE,West
+T-WE4-07,Phoenix 07,WE4,Phoenix,WE,West
+T-WE4-08,Phoenix 08,WE4,Phoenix,WE,West
+T-WE4-09,Phoenix 09,WE4,Phoenix,WE,West
+T-WE4-10,Phoenix 10,WE4,Phoenix,WE,West

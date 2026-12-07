@@ -1,0 +1,2 @@
+territory_id,component_id,loaded_goal,corrected_goal,reason,approved_by,approved_on
+T-WE1-06,LUN_NBRX,6,60,Decimal shift in goal upload; corrected from goal-setting model,Sales Ops - IC Lead,2026-10-06
