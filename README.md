@@ -13,7 +13,6 @@ raw feeds → QC gate → payout calculation → independent reconciliation → 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [**Project report (PDF)**](docs/IC_Engine_Project_Report.pdf) ·
-[Interview deck](deck/IC_Engine_Interview_Deck.pptx) ·
 [Rep explainer](docs/rep_explainer.pdf) ·
 [Plan document](docs/ic_plan_document.md)
 
